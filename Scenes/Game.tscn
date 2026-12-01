@@ -1064,22 +1064,22 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_rhknm")
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_73m62"]
-viewport_path = NodePath("Note Viewport")
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jcmlj"]
-resource_local_to_scene = true
-albedo_texture = SubResource("ViewportTexture_73m62")
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_wse4m"]
-size = Vector3(0.10888672, 0.00920105, 0.10418701)
-
 [sub_resource type="ViewportTexture" id="ViewportTexture_lwnoy"]
 viewport_path = NodePath("Note Viewport")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pr1qh"]
 resource_local_to_scene = true
 albedo_texture = SubResource("ViewportTexture_lwnoy")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wse4m"]
+size = Vector3(0.10888672, 0.00920105, 0.10418701)
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_ym8jw"]
+viewport_path = NodePath("Note Viewport")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0pku7"]
+resource_local_to_scene = true
+albedo_texture = SubResource("ViewportTexture_ym8jw")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xnj3y"]
 albedo_texture = ExtResource("29_grssb")
@@ -1196,12 +1196,12 @@ _data = {
 &"slide_paper": SubResource("Animation_b7h5x")
 }
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_ym8jw"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_tg0ye"]
 viewport_path = NodePath("Note Viewport")
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0pku7"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_s3r1p"]
 resource_local_to_scene = true
-albedo_texture = SubResource("ViewportTexture_ym8jw")
+albedo_texture = SubResource("ViewportTexture_tg0ye")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ridl8"]
 resource_name = "Chair"
@@ -4223,12 +4223,12 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_5wgas")
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_tg0ye"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_jd3vj"]
 viewport_path = NodePath("Note Viewport")
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_s3r1p"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1aiaj"]
 resource_local_to_scene = true
-albedo_texture = SubResource("ViewportTexture_tg0ye")
+albedo_texture = SubResource("ViewportTexture_jd3vj")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_s7627"]
 albedo_texture = ExtResource("41_a6xvn")
@@ -7415,12 +7415,12 @@ shader_parameter/clip_warp = false
 shader_parameter/vignette_intensity = 0.165
 shader_parameter/vignette_opacity = 0.6010000285475
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_jd3vj"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_fe81d"]
 viewport_path = NodePath("Note Viewport")
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1aiaj"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ra3sv"]
 resource_local_to_scene = true
-albedo_texture = SubResource("ViewportTexture_jd3vj")
+albedo_texture = SubResource("ViewportTexture_fe81d")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_j6wkt"]
 resource_name = "Tube.001"
@@ -11698,7 +11698,7 @@ bones/2/scale = Vector3(1, 0.99999994, 0.99999994)
 
 [node name="Note" parent="Room/Interactables/Notes/Body_request_Note/Skeleton3D" index="0" unique_id=452260851]
 transform = Transform3D(1, -2.9802322e-08, 3.7252903e-09, 5.9604645e-08, 1.0000001, 1.3969839e-08, 7.450581e-09, -1.4901161e-08, 1, -0.0077495575, 0.0033512115, 0.05263281)
-surface_material_override/1 = SubResource("StandardMaterial3D_jcmlj")
+surface_material_override/1 = SubResource("StandardMaterial3D_pr1qh")
 
 [node name="Marker3D" parent="Room/Interactables/Notes/Body_request_Note/Skeleton3D" index="1" unique_id=1478483543]
 transform = Transform3D(0.99945307, -0.020176375, -0.026205225, 0.018402852, -0.31908262, 0.94754815, -0.027479723, -0.947512, -0.31853676, 0.042846773, 0.08923753, 0.022954736)
@@ -11745,7 +11745,7 @@ bones/5/position = Vector3(0, 0.0009948967, 8.609377e-18)
 bones/5/rotation = Quaternion(-3.0313983e-16, 0, 0, 1)
 
 [node name="Cube_027" parent="Room/Interactables/Notes/Note_document/Skeleton3D" index="0" unique_id=986514553]
-material_overlay = SubResource("StandardMaterial3D_pr1qh")
+material_overlay = SubResource("StandardMaterial3D_0pku7")
 
 [node name="Camera Marker" parent="Room/Interactables/Notes/Note_document/Skeleton3D" index="1" unique_id=819025313]
 transform = Transform3D(0.98384583, 0.17645861, -0.030162623, 0, 0.16848938, 0.98570347, 0.17901795, -0.96978027, 0.16576758, 0.18000019, 0.27199996, 0.069000244)
@@ -11933,7 +11933,7 @@ bones/5/rotation = Quaternion(-3.0313983e-16, 0, 0, 1)
 
 [node name="Cube_027" parent="Room/Interactables/Notes/Note_document3/Skeleton3D" index="0" unique_id=986514553]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0068823397, 0, 0.0066256523)
-material_overlay = SubResource("StandardMaterial3D_0pku7")
+material_overlay = SubResource("StandardMaterial3D_s3r1p")
 
 [node name="Camera Marker" parent="Room/Interactables/Notes/Note_document3/Skeleton3D" index="1" unique_id=819025313]
 transform = Transform3D(0.9984729, -0.05524332, 0, 0.009307913, 0.16823208, 0.98570347, -0.054453533, -0.9841982, 0.16848938, 0.09720803, 0.1941397, -0.020659897)
@@ -12495,6 +12495,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.10559082, 0.031929016, -0.
 shape = SubResource("BoxShape3D_u3ia7")
 
 [node name="InjectSerumSound" type="FmodEventEmitter3D" parent="Room/Interactables/Sampler/SamplerInjectButton" unique_id=100865]
+event_name = "event:/Insert"
 event_guid = "{2a5437dd-2968-4ae3-8696-18664258b50c}"
 
 [node name="UninteractableSound" type="FmodEventEmitter3D" parent="Room/Interactables/Sampler/SamplerInjectButton" unique_id=2103715492]
@@ -13645,7 +13646,7 @@ bones/2/scale = Vector3(1, 0.99999994, 0.99999994)
 
 [node name="Note" parent="Room/Interactables/Pipette/Pipette_Note/Skeleton3D" index="0" unique_id=452260851]
 transform = Transform3D(1, -2.9802322e-08, 3.7252903e-09, 5.9604645e-08, 1.0000001, 1.3969839e-08, 7.450581e-09, -1.4901161e-08, 1, -0.0077495575, 0.0033512115, 0.05263281)
-surface_material_override/1 = SubResource("StandardMaterial3D_s3r1p")
+surface_material_override/1 = SubResource("StandardMaterial3D_1aiaj")
 
 [node name="Marker3D" parent="Room/Interactables/Pipette/Pipette_Note/Skeleton3D" index="1" unique_id=1478483543]
 transform = Transform3D(0.99945307, -0.020176375, -0.026205225, 0.018402852, -0.31908262, 0.94754815, -0.027479723, -0.947512, -0.31853676, 0.042846773, 0.08923753, 0.022954736)
@@ -15575,7 +15576,7 @@ bones/2/scale = Vector3(1, 0.99999994, 0.99999994)
 
 [node name="Note" parent="Room/Machines/Env_Computer/Note_COmputer/Skeleton3D" index="0" unique_id=452260851]
 transform = Transform3D(1, -2.9802322e-08, 3.7252903e-09, 5.9604645e-08, 1.0000001, 1.3969839e-08, 7.450581e-09, -1.4901161e-08, 1, -0.0077495575, 0.0051287487, 0.05263281)
-surface_material_override/1 = SubResource("StandardMaterial3D_1aiaj")
+surface_material_override/1 = SubResource("StandardMaterial3D_ra3sv")
 
 [node name="Marker3D" parent="Room/Machines/Env_Computer/Note_COmputer/Skeleton3D" index="1" unique_id=1478483543]
 transform = Transform3D(0.99945307, -0.020176375, -0.026205225, 0.018402852, -0.31908262, 0.94754815, -0.027479723, -0.947512, -0.31853676, 0.042846773, 0.08923753, 0.022954736)
@@ -16238,7 +16239,7 @@ skin = SubResource("Skin_gyfrv")
 skeleton = NodePath("..")
 
 [node name="BoneAttachment3D" type="BoneAttachment3D" parent="Room/Props/Prop_Corpse_Tube/Cylinder_004/Cylinder_010/Corpse/Armature/Skeleton3D/female_head_base_001" unique_id=512697234]
-transform = Transform3D(1.0000001, -1.5742442e-08, -2.9331986e-09, 1.5742442e-08, 0.9328964, 0.3601451, -2.933195e-09, -0.3601451, 0.93289644, 0, 0.021854129, -0.0004105717)
+transform = Transform3D(1.0000001, -1.6543612e-24, 0, 0, 1, 1.441884e-08, 0, 4.8232357e-10, 1.0000001, 0, 0.02175798, 0.0003479123)
 bone_name = "mixamorig_HeadTop_End"
 bone_idx = 6
 use_external_skeleton = true
@@ -16308,6 +16309,7 @@ attached = false
 transform = Transform3D(1, 0, 0, 0, 2.9802322e-08, 1, 0, -1, 2.9802322e-08, 0.015536785, 0.8675331, 0.6314225)
 
 [node name="Corpse_Breathing_Emitter" type="FmodEventEmitter3D" parent="Room/Props/Env_Table_Surgical" unique_id=1719756179]
+event_name = "event:/RandomWomanBreathing"
 event_guid = "{67f529fa-1192-4f4c-aaba-122571641399}"
 transform = Transform3D(1, 0, 0, 0, 2.9802322e-08, 1, 0, -1, 2.9802322e-08, 0.015536785, 0.8675331, 0.6314225)
 
@@ -16681,6 +16683,7 @@ area = NodePath("Area3D")
 id = "1"
 
 [node name="InTheVentsSFX" type="FmodEventEmitter3D" parent="Room/Props/Prop_Vent5" unique_id=2125164806]
+event_name = "event:/MovingInVent"
 event_guid = "{6991bef4-8261-4289-af56-c3866053df4d}"
 
 [node name="Area3D" type="Area3D" parent="Room/Props/Prop_Vent5" unique_id=1165100902]
@@ -16697,6 +16700,7 @@ area = NodePath("Area3D")
 id = "2"
 
 [node name="InTheVentsSFX" type="FmodEventEmitter3D" parent="Room/Props/Prop_Vent6" unique_id=568352514]
+event_name = "event:/MovingInVent"
 event_guid = "{6991bef4-8261-4289-af56-c3866053df4d}"
 
 [node name="Area3D" type="Area3D" parent="Room/Props/Prop_Vent6" unique_id=1872040293]
@@ -16713,6 +16717,7 @@ area = NodePath("Area3D")
 id = "3"
 
 [node name="InTheVentsSFX" type="FmodEventEmitter3D" parent="Room/Props/Prop_Vent7" unique_id=911381141]
+event_name = "event:/MovingInVent"
 event_guid = "{6991bef4-8261-4289-af56-c3866053df4d}"
 
 [node name="Area3D" type="Area3D" parent="Room/Props/Prop_Vent7" unique_id=733949910]
@@ -16736,6 +16741,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3479004, 0, -0.39074725)
 shape = SubResource("BoxShape3D_r1ony")
 
 [node name="InTheVentsSFX" type="FmodEventEmitter3D" parent="Room/Props/Prop_Vent8" unique_id=1066857911]
+event_name = "event:/MovingInVent"
 event_guid = "{6991bef4-8261-4289-af56-c3866053df4d}"
 
 [node name="Lights" type="Node3D" parent="Room" unique_id=1939149820]
@@ -16851,7 +16857,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2550454, 2.6475177, -11.17
 mesh = SubResource("ArrayMesh_d113q")
 
 [node name="Lower_Rotor" type="MeshInstance3D" parent="Room/Lights/Env_Machine_Surgical/Surgical_Machine" unique_id=1131787580]
-transform = Transform3D(0.9977073, 0, 0.067606464, 0, 1, 0, -0.067606464, 0, 0.9977073, -4.7683716e-07, -0.7489284, 4.7683716e-07)
+transform = Transform3D(0.99770725, 0, 0.067606464, 0, 1, 0, -0.067606464, 0, 0.99770725, -4.7683716e-07, -0.7489284, 4.7683716e-07)
 mesh = SubResource("ArrayMesh_biv0e")
 
 [node name="Top_Rotor" type="MeshInstance3D" parent="Room/Lights/Env_Machine_Surgical/Surgical_Machine" unique_id=575798141]
