@@ -32,8 +32,19 @@ func _ready():
 #Please use values between 0 and 1. 0 is infected 1 is healthy
 func change_character_sickness_level(sickness_threshold : float):
 	if(current_body == null || 	current_head == null) : return
-	current_body.set_shader_parameter("blending_threshold", sickness_threshold)
-	current_head.set_shader_parameter("blending_threshold", sickness_threshold)
+	var tween = create_tween()
+	tween.set_parallel(true)
+	
+	tween.tween_method(func(value: float):
+			current_body.set_shader_parameter("blending_threshold", value),
+			current_body.get_shader_parameter("blending_threshold"), sickness_threshold, 1
+	)
+	
+	tween.tween_method(func(value: float):
+			current_head.set_shader_parameter("blending_threshold", value),
+			current_head.get_shader_parameter("blending_threshold"), sickness_threshold, 1
+	)
+
 
 
 
@@ -52,8 +63,8 @@ func change_character(gender : gender_enum, sickness : SurfaceData.sickness_enum
 					body_material.set_shader_parameter("texture_albedo_a",data.healthy_body_texture)
 					body_material.set_shader_parameter("texture_albedo_b", data.infected_body_texture)
 					
-					head_material.set_shader_parameter("texture_albedo_a",data.healthy_body_texture)
-					head_material.set_shader_parameter("texture_albedo_b", data.infected_body_texture)
+					head_material.set_shader_parameter("texture_albedo_a",data.healthy_head_texture)
+					head_material.set_shader_parameter("texture_albedo_b", data.infected_head_texture)
 					
 					current_body = body_material
 					current_head = head_material
@@ -67,8 +78,8 @@ func change_character(gender : gender_enum, sickness : SurfaceData.sickness_enum
 					body_material.set_shader_parameter("texture_albedo_a",data.healthy_body_texture)
 					body_material.set_shader_parameter("texture_albedo_b", data.infected_body_texture)
 					
-					head_material.set_shader_parameter("texture_albedo_a",data.healthy_body_texture)
-					head_material.set_shader_parameter("texture_albedo_b", data.infected_body_texture)
+					head_material.set_shader_parameter("texture_albedo_a",data.healthy_head_texture)
+					head_material.set_shader_parameter("texture_albedo_b", data.infected_head_texture)
 					
 					current_body = body_material
 					current_head = head_material

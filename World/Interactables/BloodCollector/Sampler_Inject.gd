@@ -1,5 +1,6 @@
 extends Machine
 
+@export var needle_tube_liquid : Needle_Tube_Liquid
 @export var press_anim : ButtonPressAnimation 
 @export var needle_anim : AnimationPlayer
 
@@ -57,8 +58,12 @@ func _uninteractable() -> void:
 	print("Vial is empty or No body to inject into or no vial ins collector")
 
 func _Inject_Needle() -> void:
-	needle_anim.play("Tube_Needle/Inject_Needle")
+	var liquid_color = VialStats.liquid_material.get_shader_parameter("liquid_surface_color")
+	var liquid_gradient = VialStats.liquid_material.get_shader_parameter("liquid_rim_gradient")
+
+	needle_tube_liquid.change_liquid(liquid_color,liquid_gradient)
+	needle_anim.play("Tube_Needle/Inject_Serum")
 	await anim.animation_finished
 	await get_tree().create_timer(1).timeout
-	needle_anim.play_backwards("Tube_Needle/Inject_Needle")
+	needle_anim.play_backwards("Tube_Needle/Inject_Serum")
 	
