@@ -16857,7 +16857,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2550454, 2.6475177, -11.17
 mesh = SubResource("ArrayMesh_d113q")
 
 [node name="Lower_Rotor" type="MeshInstance3D" parent="Room/Lights/Env_Machine_Surgical/Surgical_Machine" unique_id=1131787580]
-transform = Transform3D(0.99770725, 0, 0.067606464, 0, 1, 0, -0.067606464, 0, 0.99770725, -4.7683716e-07, -0.7489284, 4.7683716e-07)
+transform = Transform3D(0.9977072, 0, 0.06760646, 0, 1, 0, -0.06760646, 0, 0.9977072, -4.7683716e-07, -0.7489284, 4.7683716e-07)
 mesh = SubResource("ArrayMesh_biv0e")
 
 [node name="Top_Rotor" type="MeshInstance3D" parent="Room/Lights/Env_Machine_Surgical/Surgical_Machine" unique_id=575798141]
