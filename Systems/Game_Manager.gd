@@ -8,7 +8,6 @@ var _cured = GameStats.cured
 @onready var Corpse : Corpse_Selection = $"/root/Enviroment2/Room/Props/Prop_Corpse_Tube/Cylinder_004/Cylinder_010/Corpse"
 @onready var CorpseShake : AnimationPlayer = $"/root/Enviroment2/Room/Props/Prop_Corpse_Tube/Cylinder_004/Cylinder_010/Corpse/CorpseShake"
 
-
 signal progression_update()
 
 func _ready() -> void:
@@ -61,11 +60,13 @@ func get_infection_type() -> void:
 
 #Add a body state for a given progression level here
 func get_body_state() -> void:
+	CorpseShake.play("RESET")
 	progress()
 	match _progression_level:
 		0: #Control (Healthy)
 			GameStats.body_state = 1 # cured
 			GameStats.cured += 1
+			
 			Corpse.change_character(Corpse_Selection.gender_enum.Female, SurfaceData.sickness_enum.M)
 			Corpse.change_character_sickness_level(1)
 		1: #Parasites 

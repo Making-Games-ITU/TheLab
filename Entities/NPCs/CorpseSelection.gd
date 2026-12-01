@@ -60,6 +60,7 @@ func change_character(gender : gender_enum, sickness : SurfaceData.sickness_enum
 				if(data.sickness == sickness):
 					var body_material = female_body.mesh.surface_get_material(0) as ShaderMaterial
 					var head_material = female_head.mesh.surface_get_material(0) as ShaderMaterial
+					print(body_material)
 					body_material.set_shader_parameter("texture_albedo_a",data.healthy_body_texture)
 					body_material.set_shader_parameter("texture_albedo_b", data.infected_body_texture)
 					
@@ -75,6 +76,7 @@ func change_character(gender : gender_enum, sickness : SurfaceData.sickness_enum
 				if(data.sickness == sickness):
 					var body_material = male_body.mesh.surface_get_material(0) as ShaderMaterial
 					var head_material = male_head.mesh.surface_get_material(0) as ShaderMaterial
+					print(body_material)
 					body_material.set_shader_parameter("texture_albedo_a",data.healthy_body_texture)
 					body_material.set_shader_parameter("texture_albedo_b", data.infected_body_texture)
 					
