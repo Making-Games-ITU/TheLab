@@ -2,7 +2,11 @@
 
 [ext_resource type="PackedScene" uid="uid://b0oj0pp4t0v68" path="res://Entities/NPCs/Female Body/Corpse.fbx" id="1_cplnm"]
 [ext_resource type="Texture2D" uid="uid://b1uwudf344x40" path="res://Entities/NPCs/Male Body/male_body_light_D.png" id="2_h0s4y"]
+[ext_resource type="ArrayMesh" uid="uid://bxqcdk3rpke3q" path="res://Entities/female_body.tres" id="2_j2i2m"]
 [ext_resource type="Texture2D" uid="uid://b8gi5a1plj1lj" path="res://Entities/NPCs/Male Body/head_male_light_D.png" id="3_3pxeu"]
+[ext_resource type="ArrayMesh" uid="uid://cig2i3w3ajlw6" path="res://Entities/female_head.tres" id="3_nufr2"]
+[ext_resource type="ArrayMesh" uid="uid://d3obucvny1tk8" path="res://Entities/male_body.tres" id="4_s3mov"]
+[ext_resource type="ArrayMesh" uid="uid://h6iee77xu5uv" path="res://Entities/male_head.tres" id="6_wwesb"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_y5oxe"]
 albedo_texture = ExtResource("2_h0s4y")
@@ -12,7 +16,7 @@ albedo_texture = ExtResource("3_3pxeu")
 
 [node name="Corpse" unique_id=852473659 instance=ExtResource("1_cplnm")]
 
-[node name="Skeleton3D" parent="Armature" parent_id_path=PackedInt32Array(2100207298) index="0" unique_id=218150462]
+[node name="Skeleton3D" parent="Armature" parent_id_path=PackedInt32Array(1227994930) index="0" unique_id=1799258558]
 bones/0/position = Vector3(4.516601e-06, -0.009474117, 0.01674398)
 bones/0/rotation = Quaternion(0.7071066, 2.4439541e-05, -2.2983835e-05, 0.70710695)
 bones/1/position = Vector3(0, 0.0009708702, -0.0001166312)
@@ -113,14 +117,16 @@ bones/40/position = Vector3(-1.3565708e-10, 0.0014937079, 2.6949956e-10)
 bones/40/rotation = Quaternion(0.28032047, -0.0059790076, 0.0017448574, 0.95988625)
 bones/40/scale = Vector3(0.99999994, 0.9999999, 0.9999998)
 
-[node name="female_body_nude_001" parent="Armature/Skeleton3D" index="0" unique_id=346509672]
-visible = false
+[node name="female_body_nude_001" parent="Armature/Skeleton3D" index="0" unique_id=766742467]
+mesh = ExtResource("2_j2i2m")
 
-[node name="female_head_base_001" parent="Armature/Skeleton3D" index="1" unique_id=364240764]
-visible = false
+[node name="female_head_base_001" parent="Armature/Skeleton3D" index="1" unique_id=2058528222]
+mesh = ExtResource("3_nufr2")
 
-[node name="male_body_nude_001" parent="Armature/Skeleton3D" index="2" unique_id=940574894]
+[node name="male_body_nude_001" parent="Armature/Skeleton3D" index="2" unique_id=1505796242]
+mesh = ExtResource("4_s3mov")
 surface_material_override/0 = SubResource("StandardMaterial3D_y5oxe")
 
-[node name="male_head_base_002" parent="Armature/Skeleton3D" index="3" unique_id=2078245876]
+[node name="male_head_base_002" parent="Armature/Skeleton3D" index="3" unique_id=1233467919]
+mesh = ExtResource("6_wwesb")
 surface_material_override/0 = SubResource("StandardMaterial3D_q32gv")
