@@ -1,5 +1,6 @@
 [gd_scene format=4 uid="uid://rapakqteimbf"]
 
+[ext_resource type="Script" uid="uid://ol18aoww6llk" path="res://Tools/ugly_fixes.gd" id="1_7ubud"]
 [ext_resource type="Script" uid="uid://ckyc14ylf8cdc" path="res://Systems/Startup_Manager.gd" id="1_slwoh"]
 [ext_resource type="Script" uid="uid://ct1dqcskn76yb" path="res://Resources/Game_Stats.gd" id="2_ucek8"]
 [ext_resource type="Script" uid="uid://dn02qfwgu1uur" path="res://Resources/Player_Stats.gd" id="3_52q12"]
@@ -10233,6 +10234,9 @@ _data = {
 
 [node name="Enviroment2" type="Node3D" unique_id=1402379142]
 
+[node name="UglyFixes" type="Node" parent="." unique_id=1751234280]
+script = ExtResource("1_7ubud")
+
 [node name="StartupManager" type="Node" parent="." unique_id=1416027571]
 script = ExtResource("1_slwoh")
 
@@ -13665,7 +13669,8 @@ normal_size = Vector3(0.04, 0.04, 0.04)
 transform = Transform3D(0.35674965, 0, 0.9342, 0, 0.9999992, 0, -0.93419987, 0, 0.35674953, -0.19270492, 1.5887222, 0.04299879)
 
 [node name="Pipette_Button_Clear" type="Node3D" parent="Room/Interactables/Pipette/Numapd" unique_id=85330077 node_paths=PackedStringArray("press_anim", "area", "sound_emitter", "uninteractable_sound", "outline_meshes")]
-transform = Transform3D(1.000001, 0, 5.9604645e-08, 0, 1, 0, 0, 0, 1.0000007, -0.0618093, -0.03719139, 0.0048743486)
+transform = Transform3D(1.0000013, 0, 5.9604645e-08, 0, 1, 0, -5.9604645e-08, 0, 1.0000007, -0.06180811, 1.5312266, 0.0048737526)
+visible = false
 script = ExtResource("81_oh4yx")
 press_anim = NodePath("Button_Clear_Model")
 prompt_text = "Clear"
@@ -13701,7 +13706,8 @@ transform = Transform3D(0.02, 0, 0, 0, 0.02, 0, 0, 0, 0.02, -0.0007907128, -0.00
 normal_size = Vector3(0.01, 0.01, 0.01)
 
 [node name="Pipette_Button_Point" type="Node3D" parent="Room/Interactables/Pipette/Numapd" unique_id=1092882085 node_paths=PackedStringArray("press_anim", "area", "sound_emitter", "uninteractable_sound", "outline_meshes")]
-transform = Transform3D(1.0000011, 0, 5.9604645e-08, 0, 1, 0, -2.9802322e-08, 0, 1.0000007, -0.028584957, -0.037837863, 0.003693819)
+transform = Transform3D(1.0000014, 0, 5.9604645e-08, 0, 1, 0, -5.9604645e-08, 0, 1.0000007, -0.02858448, 1.53058, 0.0036933422)
+visible = false
 script = ExtResource("82_n8ryk")
 press_anim = NodePath("Button_Point_Model")
 prompt_text = "."
@@ -13775,7 +13781,8 @@ transform = Transform3D(0.02, 0, 0, 0, 0.02, 0, 0, 0, 0.02, -0.0007907128, -0.00
 normal_size = Vector3(0.01, 0.01, 0.01)
 
 [node name="Pipette_Button_0" type="Node3D" parent="Room/Interactables/Pipette/Numapd" unique_id=1168515478 node_paths=PackedStringArray("press_anim", "area", "sound_emitter", "uninteractable_sound", "outline_meshes")]
-transform = Transform3D(1.0000011, 0, 5.9604645e-08, 0, 1, 0, -2.9802322e-08, 0, 1.0000007, 0.035217762, 0.026767492, 0.006357193)
+transform = Transform3D(1.0000012, 0, 5.9604645e-08, 0, 1, 0, -2.9802322e-08, 0, 1.0000007, 0.03521824, 1.4295218, 0.006356716)
+visible = false
 script = ExtResource("84_b2jqc")
 press_anim = NodePath("Button_0_Model")
 prompt_text = "0"
@@ -13811,7 +13818,8 @@ event_name = "event:/Button"
 event_guid = "{8ca4aa05-f608-4df3-985e-2d8aaf712449}"
 
 [node name="Pipette_Button_1" type="Node3D" parent="Room/Interactables/Pipette/Numapd" unique_id=1271553097 node_paths=PackedStringArray("press_anim", "area", "sound_emitter", "uninteractable_sound", "outline_meshes")]
-transform = Transform3D(1.0000004, 0, 2.9802322e-08, 0, 1, 0, -2.9802322e-08, 0, 1.0000004, 0.004336357, 0.032991886, 0.0029250383)
+transform = Transform3D(1.0000005, 0, 5.9604645e-08, 0, 1, 0, -2.9802322e-08, 0, 1.0000005, 0.004336357, 1.4357462, 0.0029249191)
+visible = false
 script = ExtResource("84_b2jqc")
 press_anim = NodePath("Button_1_Model")
 prompt_text = "1"
@@ -13847,7 +13855,8 @@ transform = Transform3D(0.02, 0, 0, 0, 0.02, 0, 0, 0, 0.02, -0.0005249131, -0.00
 normal_size = Vector3(0.01, 0.01, 0.01)
 
 [node name="Pipette_Button_2" type="Node3D" parent="Room/Interactables/Pipette/Numapd" unique_id=1126231518 node_paths=PackedStringArray("press_anim", "area", "sound_emitter", "uninteractable_sound", "outline_meshes")]
-transform = Transform3D(1.0000006, 0, 5.9604645e-08, 0, 1, 0, 0, 0, 1.0000006, -0.029375076, 0.028849244, 0.0067534447)
+transform = Transform3D(1.0000007, 0, 5.9604645e-08, 0, 1, 0, 0, 0, 1.0000007, -0.029375076, 1.4316037, 0.0067534447)
+visible = false
 script = ExtResource("84_b2jqc")
 press_anim = NodePath("Button_2_Model")
 prompt_text = "2"
@@ -13883,7 +13892,8 @@ transform = Transform3D(0.02, 0, 0, 0, 0.02, 0, 0, 0, 0.02, -0.0007907128, -0.00
 normal_size = Vector3(0.01, 0.01, 0.01)
 
 [node name="Pipette_Button_3" type="Node3D" parent="Room/Interactables/Pipette/Numapd" unique_id=2107951534 node_paths=PackedStringArray("press_anim", "area", "sound_emitter", "uninteractable_sound", "outline_meshes")]
-transform = Transform3D(1.0000004, 0, 2.9802322e-08, 0, 1, 0, -2.9802322e-08, 0, 1.0000004, -0.06055212, 0.028736353, 0.0052096844)
+transform = Transform3D(1.0000005, 0, 5.9604645e-08, 0, 1, 0, -2.9802322e-08, 0, 1.0000005, -0.060551643, 1.4314907, 0.005209446)
+visible = false
 script = ExtResource("84_b2jqc")
 press_anim = NodePath("Button_3_Model")
 prompt_text = "3"
@@ -13919,7 +13929,8 @@ transform = Transform3D(0.02, 0, 0, 0, 0.02, 0, 0, 0, 0.02, -0.0007907128, -0.00
 normal_size = Vector3(0.01, 0.01, 0.01)
 
 [node name="Pipette_Button_4" type="Node3D" parent="Room/Interactables/Pipette/Numapd" unique_id=2037283692 node_paths=PackedStringArray("press_anim", "area", "sound_emitter", "uninteractable_sound", "outline_meshes")]
-transform = Transform3D(1.0000004, 0, 2.9802322e-08, 0, 1, 0, -2.9802322e-08, 0, 1.0000004, 0.035738707, -0.0041867495, 0.006599903)
+transform = Transform3D(1.0000005, 0, 5.9604645e-08, 0, 1, 0, -2.9802322e-08, 0, 1.0000005, 0.035738945, 1.3985674, 0.0065996647)
+visible = false
 script = ExtResource("84_b2jqc")
 press_anim = NodePath("Button_4_Model")
 prompt_text = "4"
@@ -13955,7 +13966,8 @@ transform = Transform3D(0.02, 0, 0, 0, 0.02, 0, 0, 0, 0.02, -0.0007907128, -0.00
 normal_size = Vector3(0.01, 0.01, 0.01)
 
 [node name="Pipette_Button_5" type="Node3D" parent="Room/Interactables/Pipette/Numapd" unique_id=774701449 node_paths=PackedStringArray("press_anim", "area", "sound_emitter", "uninteractable_sound", "outline_meshes")]
-transform = Transform3D(1.0000004, 0, 2.9802322e-08, 0, 1, 0, -2.9802322e-08, 0, 1.0000004, 0.0033946037, -0.0032867193, 0.0048576593)
+transform = Transform3D(1.0000005, 0, 5.9604645e-08, 0, 1, 0, -2.9802322e-08, 0, 1.0000005, 0.0033950806, 1.3994677, 0.00485754)
+visible = false
 script = ExtResource("84_b2jqc")
 press_anim = NodePath("Button_5_Model")
 prompt_text = "5"
@@ -13991,7 +14003,8 @@ transform = Transform3D(0.02, 0, 0, 0, 0.02, 0, 0, 0, 0.02, -0.0007907128, -0.00
 normal_size = Vector3(0.01, 0.01, 0.01)
 
 [node name="Pipette_Button_6" type="Node3D" parent="Room/Interactables/Pipette/Numapd" unique_id=914858766 node_paths=PackedStringArray("press_anim", "area", "sound_emitter", "uninteractable_sound", "outline_meshes")]
-transform = Transform3D(1.0000004, 0, 2.9802322e-08, 0, 1, 0, -2.9802322e-08, 0, 1.0000004, -0.029093266, -0.0032912493, 0.006602049)
+transform = Transform3D(1.0000005, 0, 5.9604645e-08, 0, 1, 0, -2.9802322e-08, 0, 1.0000005, -0.029092789, 1.3994629, 0.0066018105)
+visible = false
 script = ExtResource("84_b2jqc")
 press_anim = NodePath("Button_6_Model")
 prompt_text = "6"
@@ -14027,7 +14040,8 @@ transform = Transform3D(0.02, 0, 0, 0, 0.02, 0, 0, 0, 0.02, -0.0007907128, -0.00
 normal_size = Vector3(0.01, 0.01, 0.01)
 
 [node name="Pipette_Button_7" type="Node3D" parent="Room/Interactables/Pipette/Numapd" unique_id=1833253331 node_paths=PackedStringArray("press_anim", "area", "sound_emitter", "uninteractable_sound", "outline_meshes")]
-transform = Transform3D(1.0000004, 0, 2.9802322e-08, 0, 1, 0, -2.9802322e-08, 0, 1.0000004, -0.0604558, -0.0035873652, 0.005895734)
+transform = Transform3D(1.0000005, 0, 5.9604645e-08, 0, 1, 0, -2.9802322e-08, 0, 1.0000005, -0.0604558, 1.3991668, 0.0058956146)
+visible = false
 script = ExtResource("84_b2jqc")
 press_anim = NodePath("Button_7_Model")
 prompt_text = "7"
@@ -14063,7 +14077,8 @@ transform = Transform3D(0.02, 0, 0, 0, 0.02, 0, 0, 0, 0.02, -0.0007907128, -0.00
 normal_size = Vector3(0.01, 0.01, 0.01)
 
 [node name="Pipette_Button_8" type="Node3D" parent="Room/Interactables/Pipette/Numapd" unique_id=1015850918 node_paths=PackedStringArray("press_anim", "area", "sound_emitter", "uninteractable_sound", "outline_meshes")]
-transform = Transform3D(1.0000005, 0, 5.9604645e-08, 0, 1, 0, -2.9802322e-08, 0, 1.0000005, 0.03579974, -0.036409616, 0.0065635443)
+transform = Transform3D(1.0000006, 0, 5.9604645e-08, 0, 1, 0, 0, 0, 1.0000006, 0.03579998, 1.3663447, 0.006563425)
+visible = false
 script = ExtResource("84_b2jqc")
 press_anim = NodePath("Button_8_Model")
 prompt_text = "8"
@@ -14099,7 +14114,8 @@ transform = Transform3D(0.02, 0, 0, 0, 0.02, 0, 0, 0, 0.02, -0.0007907128, -0.00
 normal_size = Vector3(0.01, 0.01, 0.01)
 
 [node name="Pipette_Button_9" type="Node3D" parent="Room/Interactables/Pipette/Numapd" unique_id=466533086 node_paths=PackedStringArray("press_anim", "area", "sound_emitter", "uninteractable_sound", "outline_meshes")]
-transform = Transform3D(1.0000004, 0, 2.9802322e-08, 0, 1, 0, -2.9802322e-08, 0, 1.0000004, 0.0035271645, -0.03620076, 0.0054302216)
+transform = Transform3D(1.0000005, 0, 5.9604645e-08, 0, 1, 0, -2.9802322e-08, 0, 1.0000005, 0.0035271645, 1.3665535, 0.005429983)
+visible = false
 script = ExtResource("84_b2jqc")
 press_anim = NodePath("Button_9_Model")
 prompt_text = "9"
@@ -14261,7 +14277,7 @@ grow_vertical = 2
 theme_override_colors/font_color = Color(0, 1, 0, 1)
 theme_override_fonts/font = ExtResource("8_wjrn6")
 theme_override_font_sizes/font_size = 40
-text = "0.0 ml"
+text = "-"
 
 [node name="TextureRect4" type="TextureRect" parent="Room/Interactables/Pipette/Pipette_Screen/SubViewport/Control" unique_id=798118631]
 layout_mode = 1
