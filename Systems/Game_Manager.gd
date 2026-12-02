@@ -71,6 +71,7 @@ func get_body_state() -> void:
 			Corpse.change_character_sickness_level(1)
 		1: #Parasites 
 			GameStats.body_state = 3 # neutral
+		
 			Corpse.change_character(Corpse_Selection.gender_enum.Male, SurfaceData.sickness_enum.P)
 			Corpse.change_character_sickness_level(0.7)
 		2: #Mutation 
