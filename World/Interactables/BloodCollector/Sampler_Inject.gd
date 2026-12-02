@@ -31,7 +31,7 @@ func _update_prompt() -> void:
 
 func _on_interact(_interactor: Node) -> void:
 	press_anim.press()
-	if vial_in() and GameStats.body_exists:
+	if vial_in() and GameStats.body_exists and not GameStats.body_unusable:
 		if VialStats.empty:
 			_uninteractable()
 		else:

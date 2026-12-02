@@ -25,8 +25,6 @@ func _on_interact(_interactor: Node) -> void:
 		_new_body()
 
 func _new_body() -> void:
-	#TODO: Body variance should be here
-	#TODO: Potential game difficulty increase would be set here
 	GameStats.body_number += 1 
 	GameStats.body_ID = bodyIdString+ "%04d" % GameStats.body_number
 	print("New body requested: ", GameStats.body_ID)
@@ -34,6 +32,7 @@ func _new_body() -> void:
 
 	GameStats.body_exists = true
 	GameStats.has_scanned = false
+	GameStats.body_unusable = false
 	GameManager.get_body_state()
 	AudioManager.one_shot(sound_emitter)
 	_update_prompt()

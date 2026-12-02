@@ -89,6 +89,7 @@ func update_progression_level() -> void:
 	progress()
 	
 	if GameStats.body_disposed == 10:
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 		GameOver.visible = true
 	
 	#progression currently matches the amount of cured bodies. Will only progress if the player succesfully cures a body (or later maybe X bodies)
@@ -115,6 +116,10 @@ func update_progression_level() -> void:
 
 
 func check_if_successful() -> void:
+	if GameStats.body_unusable:
+		print("Unusable body")
+		return
+	
 	if GameStats.body_state == 1:
 		print("Already cured")
 		return
@@ -122,7 +127,7 @@ func check_if_successful() -> void:
 	# Vial is damaged = bad
 	if VialStats.damaged:
 		GameStats.body_state += 1
-		_check_game_over()
+		_check_body_state()
 		return
 		
 	var no_chemicals = true
@@ -133,7 +138,7 @@ func check_if_successful() -> void:
 			no_chemicals = false
 			if not VialStats.chemicals[key].integrated:
 				GameStats.body_state += 1
-				_check_game_over()
+				_check_body_state()
 				return
 	
 	if no_chemicals:
@@ -171,12 +176,11 @@ func _check_if_cured() -> void:
 func _check_wrong_chemical(chemical : VialStats.Composite) -> void:
 	if VialStats.chemicals[chemical].quantity > 0.0:
 		GameStats.body_state += 1
-		_check_game_over()
+		_check_body_state()
 	else:
 		GameStats.body_state = 1
 
-#TODO: change to trigger exposion instead of game over
-func _check_game_over() -> void:
+func _check_body_state() -> void:
 	print(GameStats.body_state)
 	var sickness : float = 1.0 -(GameStats.body_state/6.0)
 	print(sickness)
@@ -185,6 +189,14 @@ func _check_game_over() -> void:
 	if GameStats.body_state == 5:
 		CorpseShake.play("shaking")
 	if GameStats.body_state == 6:
-		GameOver.visible = true
-		await get_tree().create_timer(2.0).timeout
-		get_tree().quit()
+		GameStats.body_unusable = true
+		Corpse.explode_current_body()
+		await get_tree().create_timer(4.0).timeout
+		CorpseShake.play("RESET")
+
+func _reset_game() -> void:
+	get_tree().reload_current_scene()
+
+
+func _on_button_pressed() -> void:
+	_reset_game()
