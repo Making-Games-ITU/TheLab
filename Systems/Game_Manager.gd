@@ -35,6 +35,7 @@ func _set_danger_level() -> void:
 		3: #Both 
 			danger = 2
 			danger += GameStats.body_state - 3
+			ambientEmmiter.set_parameter("ProgressionLevel", GameStats.progression_level)
 		_: #Add new stages here
 			danger = 0
 	
@@ -103,7 +104,7 @@ func update_progression_level() -> void:
 			GameStats.progression_level = 0
 			GameStats.cured = 0
 			print("Level: 0 (healthy)")
-	ambientEmmiter.set_parameter("ProgressionLevel", GameStats.progression_level)
+	
 
 
 func check_if_successful() -> void:
