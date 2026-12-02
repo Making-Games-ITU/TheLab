@@ -539,6 +539,17 @@ viewport_path = NodePath("Note Viewport")
 resource_local_to_scene = true
 albedo_texture = SubResource("ViewportTexture_pj4f5")
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_oor3o"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h64ul"]
+bg_color = Color(1, 1, 1, 1)
+
 [node name="MainMenu" type="Node3D" unique_id=946655024]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1361416045]
@@ -917,7 +928,7 @@ script = null
 script = null
 
 [node name="Marker3D" parent="Room/Interactables/Prop_Mixer/Centrifuge/Rotor" parent_id_path=PackedInt32Array(1780799766, 2100959687) index="2" unique_id=491794958]
-transform = Transform3D(0.9848072, -0.17364816, 0, 0.17364816, 0.9848072, 0, 0, 0, 1, 0.08182119, 0.14374493, 0)
+transform = Transform3D(0.9848072, -0.17364818, 0, 0.17364818, 0.9848072, 0, 0, 0, 1, 0.08182119, 0.14374493, 0)
 
 [node name="Env_Test_Tube2" parent="Room/Interactables/Prop_Mixer/Centrifuge/Rotor/Marker3D" index="0" unique_id=1480596381]
 visible = false
@@ -1478,9 +1489,11 @@ anchor_bottom = 0.5
 offset_left = -150.0
 offset_top = 4.0
 offset_right = 150.0
-offset_bottom = 12.0
+offset_bottom = 25.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_oor3o")
+theme_override_styles/fill = SubResource("StyleBoxFlat_h64ul")
 show_percentage = false
 
 [connection signal="mouse_entered" from="MainMenuUIManager/OptionsMenu/Button" to="MainMenuUIManager" method="_on_button_hover"]
