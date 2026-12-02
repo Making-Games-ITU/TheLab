@@ -105,13 +105,10 @@ func change_character(gender : gender_enum, sickness : SurfaceData.sickness_enum
 			
 			male_body.show()
 			male_head.show()
-	await get_tree().create_timer(3).timeout
 
 
 func explode_current_body() -> void:
 	var bloody_textures : Array[SurfaceData]
-	await get_tree().create_timer(4).timeout
-	
 	var tween = create_tween()
 	tween.tween_method(func(value: float):
 		current_body.set_blend_shape_value(0, value),
