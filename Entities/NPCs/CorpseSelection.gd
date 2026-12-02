@@ -47,12 +47,12 @@ func change_character_sickness_level(sickness_threshold : float):
 	
 	tween.tween_method(func(value: float):
 			current_body_material.set_shader_parameter("blending_threshold", value),
-			current_body_material.get_shader_parameter("blending_threshold"), sickness_threshold, 1
+			current_body_material.get_shader_parameter("blending_threshold"), sickness_threshold, 3
 	)
 	
 	tween.tween_method(func(value: float):
 			current_head_material.set_shader_parameter("blending_threshold", value),
-			current_head_material.get_shader_parameter("blending_threshold"), sickness_threshold, 1
+			current_head_material.get_shader_parameter("blending_threshold"), sickness_threshold, 3
 	)
 
 func change_character(gender : gender_enum, sickness : SurfaceData.sickness_enum) -> void:
