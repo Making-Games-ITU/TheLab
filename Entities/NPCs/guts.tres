@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://b3n28mtsjnlvx"]
+
+[ext_resource type="Texture2D" uid="uid://b74ow2abxhmxu" path="res://Entities/NPCs/guts_albedo.png" id="1_mobx4"]
+[ext_resource type="Texture2D" uid="uid://87i2r8dgvpe7" path="res://Entities/NPCs/guts_height.png" id="2_k6w06"]
+[ext_resource type="Texture2D" uid="uid://bfugewrvovrpu" path="res://Entities/NPCs/guts_normal-ogl.png" id="3_44fso"]
+
+[resource]
+resource_name = "guts"
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("1_mobx4")
+emission_enabled = true
+emission = Color(1, 1, 1, 1)
+emission_energy_multiplier = 0.0
+normal_enabled = true
+normal_texture = ExtResource("3_44fso")
+heightmap_enabled = true
+heightmap_texture = ExtResource("2_k6w06")
