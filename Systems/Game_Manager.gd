@@ -7,6 +7,7 @@ var _cured = GameStats.cured
 @onready var ambientEmmiter = $"/root/Enviroment2/Ambient"
 @onready var Corpse : Corpse_Selection = $"/root/Enviroment2/Room/Props/Prop_Corpse_Tube/Cylinder_004/Cylinder_010/Corpse"
 @onready var CorpseShake : AnimationPlayer = $"/root/Enviroment2/Room/Props/Prop_Corpse_Tube/Cylinder_004/Cylinder_010/Corpse/CorpseShake"
+@onready var GameOver : Control = $"/root/Enviroment2/Player/HUD/GameOverScreen"
 
 signal progression_update()
 
@@ -35,7 +36,7 @@ func _set_danger_level() -> void:
 		3: #Both 
 			danger = 2
 			danger += GameStats.body_state - 3
-			ambientEmmiter.set_parameter("ProgressionLevel", GameStats.progression_level)
+			
 		_: #Add new stages here
 			danger = 0
 	
@@ -105,6 +106,7 @@ func update_progression_level() -> void:
 			GameStats.cured = 0
 			print("Level: 0 (healthy)")
 	
+	ambientEmmiter.set_parameter("ProgressionLevel", GameStats.progression_level)
 
 
 func check_if_successful() -> void:
@@ -168,6 +170,7 @@ func _check_wrong_chemical(chemical : VialStats.Composite) -> void:
 	else:
 		GameStats.body_state = 1
 
+#TODO: change to trigger exposion instead of game over
 func _check_game_over() -> void:
 	print(GameStats.body_state)
 	var sickness : float = 1.0 -(GameStats.body_state/6.0)
@@ -177,6 +180,6 @@ func _check_game_over() -> void:
 	if GameStats.body_state == 5:
 		CorpseShake.play("shaking")
 	if GameStats.body_state == 6:
-		%GameOverScreen.visible = true
+		GameOver.visible = true
 		await get_tree().create_timer(2.0).timeout
 		get_tree().quit()

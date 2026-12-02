@@ -4,10 +4,11 @@ extends Horror_Event
 @export var area = Area3D
 
 var distance : float
+var triggered : bool = false
 
 func _ready() -> void:
 	GameManager.progression_update.connect(func(): 
-		if GameStats.progression_level >= 0:
+		if GameStats.progression_level >= 1 and not triggered:
 			start_event()
 			print("event started in vents")
 		)
@@ -35,6 +36,7 @@ func start_event():
 		horror_sound_emitter.play()
 
 func stop_event():
+	triggered = true
 	area.body_entered.disconnect(_player_enter)
 	area.body_exited.disconnect(_player_exit)
 	horror_sound_emitter.stop()
