@@ -9,8 +9,6 @@ var _cured = GameStats.cured
 @onready var CorpseShake : AnimationPlayer = $"/root/Enviroment2/Room/Props/Prop_Corpse_Tube/Cylinder_004/Cylinder_010/Corpse/CorpseShake"
 @onready var GameOver : Control = $"/root/Enviroment2/Player/HUD/GameOverScreen"
 
-
-
 signal progression_update()
 
 func _ready() -> void:
@@ -89,6 +87,10 @@ func get_body_state() -> void:
 
 func update_progression_level() -> void:
 	progress()
+	
+	if GameStats.body_disposed == 10:
+		GameOver.visible = true
+	
 	#progression currently matches the amount of cured bodies. Will only progress if the player succesfully cures a body (or later maybe X bodies)
 	match _cured:
 		1:
