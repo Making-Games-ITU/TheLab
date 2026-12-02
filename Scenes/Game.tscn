@@ -12150,6 +12150,7 @@ normal_size = Vector3(0.04, 0.04, 0.04)
 show_distance = 1.0
 
 [node name="Skeleton3D" parent="Room/Interactables/Notes/Note_document" index="1" unique_id=1187144283]
+transform = Transform3D(-0.26388606, 0, 0.96455383, 0, 1, 0, -0.96455383, 0, -0.26388606, 0, 0, 0)
 bones/1/position = Vector3(0, 0, 0)
 bones/3/position = Vector3(0, 0.0009948967, 8.286428e-20)
 bones/4/position = Vector3(0, 0.0009948967, 8.2864285e-20)
@@ -12337,11 +12338,14 @@ sound_emitter = NodePath("StartReadingSound")
 show_distance = 1.0
 
 [node name="Skeleton3D" parent="Room/Interactables/Notes/Note_document3" index="1" unique_id=1187144283]
-bones/1/position = Vector3(0, 0, 0)
+transform = Transform3D(0.98772645, 0, 0.15619361, 0, 1, 0, -0.15619361, 0, 0.98772645, 0, 0, 0)
+bones/1/position = Vector3(0, 0, -0.2)
 bones/3/position = Vector3(0, 0.0009948967, 8.286428e-20)
+bones/3/rotation = Quaternion(-0.01, 0, 0, 1)
 bones/4/position = Vector3(0, 0.0009948967, 8.2864285e-20)
-bones/5/position = Vector3(0, 0.0009948967, 8.609377e-18)
-bones/5/rotation = Quaternion(-3.0313983e-16, 0, 0, 1)
+bones/4/rotation = Quaternion(-0.02, 0, 0, 1)
+bones/5/position = Vector3(0, 0.001, 0)
+bones/5/rotation = Quaternion(0.2, 0, 0, 1)
 
 [node name="Cube_027" parent="Room/Interactables/Notes/Note_document3/Skeleton3D" index="0" unique_id=521642798]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0068823397, 0, 0.0066256523)
@@ -12544,6 +12548,7 @@ material_override = SubResource("StandardMaterial3D_6t5fj")
 mesh = SubResource("ArrayMesh_vacy5")
 
 [node name="Cube_007" type="MeshInstance3D" parent="Room/Interactables/BodyControls" unique_id=773671172]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00034284592, -0.00058698654, 0.00015544891)
 mesh = SubResource("ArrayMesh_k2bln")
 
 [node name="Cube_012" type="MeshInstance3D" parent="Room/Interactables/BodyControls" unique_id=684510045]
@@ -15983,8 +15988,10 @@ transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, -0.010209445, -4.540
 show_distance = 1.0
 
 [node name="Skeleton3D" parent="Room/Machines/Env_Computer/Note_COmputer" index="1" unique_id=1832640565]
+bones/1/position = Vector3(0, 0, -0.05)
 bones/2/position = Vector3(-2.891475e-16, -8.0800915e-13, -1.8481736e-05)
 bones/2/scale = Vector3(1, 0.99999994, 0.99999994)
+bones/3/rotation = Quaternion(-0.04, 0, 0, 1)
 
 [node name="Note" parent="Room/Machines/Env_Computer/Note_COmputer/Skeleton3D" index="0" unique_id=1766528207]
 transform = Transform3D(1, -2.9802322e-08, 3.7252903e-09, 5.9604645e-08, 1.0000001, 1.3969839e-08, 7.450581e-09, -1.4901161e-08, 1, -0.0077495575, 0.0051287487, 0.05263281)
@@ -17311,7 +17318,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2550454, 2.6475177, -11.17
 mesh = SubResource("ArrayMesh_d113q")
 
 [node name="Lower_Rotor" type="MeshInstance3D" parent="Room/Lights/Env_Machine_Surgical/Surgical_Machine" unique_id=1131787580]
-transform = Transform3D(0.99770683, 0, 0.067606434, 0, 1, 0, -0.067606434, 0, 0.99770683, -4.7683716e-07, -0.7489284, 4.7683716e-07)
+transform = Transform3D(0.9977068, 0, 0.06760643, 0, 1, 0, -0.06760643, 0, 0.9977068, -4.7683716e-07, -0.7489284, 4.7683716e-07)
 mesh = SubResource("ArrayMesh_biv0e")
 
 [node name="Top_Rotor" type="MeshInstance3D" parent="Room/Lights/Env_Machine_Surgical/Surgical_Machine" unique_id=575798141]
