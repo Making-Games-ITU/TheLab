@@ -2,7 +2,7 @@ class_name SurfaceData
 extends Resource
 
 # P = Parasites M = Mutation
-enum sickness_enum {P, M, PM}
+enum sickness_enum {None,P, M, PM}
  
 @export var sickness : sickness_enum
 
