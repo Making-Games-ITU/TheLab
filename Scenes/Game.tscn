@@ -16675,16 +16675,16 @@ transform = Transform3D(1, 0, 1.7484555e-07, 0, 1, 0, -1.7484555e-07, 0, 1, 8.01
 transform = Transform3D(0.9448346, 0, 0, 0, 0.36831364, 0, 0, 0, 0.36831364, 7.899049, -0.10506663, -4.4265146)
 mesh = SubResource("ArrayMesh_cmcni")
 
-[node name="Prop_Vent5" parent="Room/Props" unique_id=403751981 node_paths=PackedStringArray("horror_sound_emitter", "area") instance=ExtResource("109_35t23")]
+[node name="Prop_Vent5" parent="Room/Props" unique_id=403751981 instance=ExtResource("109_35t23")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 4.9324455, 0.7841163, -6.8150554)
-script = ExtResource("115_n07s0")
-horror_sound_emitter = NodePath("InTheVentsSFX")
-area = NodePath("Area3D")
-id = "1"
 
 [node name="InTheVentsSFX" type="FmodEventEmitter3D" parent="Room/Props/Prop_Vent5" unique_id=2125164806]
 event_name = "event:/MovingInVent"
 event_guid = "{6991bef4-8261-4289-af56-c3866053df4d}"
+
+[node name="CrawlingVentsSFX" type="FmodEventEmitter3D" parent="Room/Props/Prop_Vent5" unique_id=2116297939]
+event_name = "event:/TryOpenDoor"
+event_guid = "{f9ecf8d4-16ee-48a3-ab11-6de00fb50b8d}"
 
 [node name="Area3D" type="Area3D" parent="Room/Props/Prop_Vent5" unique_id=1165100902]
 
@@ -16692,16 +16692,16 @@ event_guid = "{6991bef4-8261-4289-af56-c3866053df4d}"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.09712219, 0, -0.30297852)
 shape = SubResource("BoxShape3D_wjrn6")
 
-[node name="Prop_Vent6" parent="Room/Props" unique_id=1663638754 node_paths=PackedStringArray("horror_sound_emitter", "area") instance=ExtResource("109_35t23")]
+[node name="Prop_Vent6" parent="Room/Props" unique_id=1663638754 instance=ExtResource("109_35t23")]
 transform = Transform3D(1.3113416e-07, 0, -1, 0, 1, 0, 1, 0, 1.3113416e-07, -0.80820274, 0.7841163, -4.815055)
-script = ExtResource("115_n07s0")
-horror_sound_emitter = NodePath("InTheVentsSFX")
-area = NodePath("Area3D")
-id = "2"
 
 [node name="InTheVentsSFX" type="FmodEventEmitter3D" parent="Room/Props/Prop_Vent6" unique_id=568352514]
 event_name = "event:/MovingInVent"
 event_guid = "{6991bef4-8261-4289-af56-c3866053df4d}"
+
+[node name="CrawlingVentsSFX" type="FmodEventEmitter3D" parent="Room/Props/Prop_Vent6" unique_id=1689474016]
+event_name = "event:/TryOpenDoor"
+event_guid = "{f9ecf8d4-16ee-48a3-ab11-6de00fb50b8d}"
 
 [node name="Area3D" type="Area3D" parent="Room/Props/Prop_Vent6" unique_id=1872040293]
 
@@ -16709,16 +16709,20 @@ event_guid = "{6991bef4-8261-4289-af56-c3866053df4d}"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.21136475, 0, -0.64698416)
 shape = SubResource("BoxShape3D_cjmb0")
 
-[node name="Prop_Vent7" parent="Room/Props" unique_id=209095440 node_paths=PackedStringArray("horror_sound_emitter", "area") instance=ExtResource("109_35t23")]
+[node name="Prop_Vent7" parent="Room/Props" unique_id=209095440 node_paths=PackedStringArray("in_vent_sound_emitter", "crawl_sound_emitter", "area") instance=ExtResource("109_35t23")]
 transform = Transform3D(1, 0, 1.7484555e-07, 0, 1, 0, -1.7484555e-07, 0, 1, 1.4023032, 0.7841163, 0.80136603)
 script = ExtResource("115_n07s0")
-horror_sound_emitter = NodePath("InTheVentsSFX")
+in_vent_sound_emitter = NodePath("InTheVentsSFX")
+crawl_sound_emitter = NodePath("CrawlingVentsSFX")
 area = NodePath("Area3D")
-id = "3"
 
 [node name="InTheVentsSFX" type="FmodEventEmitter3D" parent="Room/Props/Prop_Vent7" unique_id=911381141]
 event_name = "event:/MovingInVent"
 event_guid = "{6991bef4-8261-4289-af56-c3866053df4d}"
+
+[node name="CrawlingVentsSFX" type="FmodEventEmitter3D" parent="Room/Props/Prop_Vent7" unique_id=508536419]
+event_name = "event:/TryOpenDoor"
+event_guid = "{f9ecf8d4-16ee-48a3-ab11-6de00fb50b8d}"
 
 [node name="Area3D" type="Area3D" parent="Room/Props/Prop_Vent7" unique_id=733949910]
 
@@ -16726,12 +16730,8 @@ event_guid = "{6991bef4-8261-4289-af56-c3866053df4d}"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.22705126, 0, -0.3996582)
 shape = SubResource("BoxShape3D_m26da")
 
-[node name="Prop_Vent8" parent="Room/Props" unique_id=5346296 node_paths=PackedStringArray("horror_sound_emitter", "area") instance=ExtResource("109_35t23")]
+[node name="Prop_Vent8" parent="Room/Props" unique_id=5346296 instance=ExtResource("109_35t23")]
 transform = Transform3D(1, 0, 1.7484555e-07, 0, 1, 0, -1.7484555e-07, 0, 1, 8.017609, 0.7841163, 0.8013648)
-script = ExtResource("115_n07s0")
-horror_sound_emitter = NodePath("InTheVentsSFX")
-area = NodePath("Area3D")
-id = "4"
 
 [node name="Area3D" type="Area3D" parent="Room/Props/Prop_Vent8" unique_id=1555305987]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -8.34465e-07)
@@ -16743,6 +16743,10 @@ shape = SubResource("BoxShape3D_r1ony")
 [node name="InTheVentsSFX" type="FmodEventEmitter3D" parent="Room/Props/Prop_Vent8" unique_id=1066857911]
 event_name = "event:/MovingInVent"
 event_guid = "{6991bef4-8261-4289-af56-c3866053df4d}"
+
+[node name="CrawlingVentsSFX" type="FmodEventEmitter3D" parent="Room/Props/Prop_Vent8" unique_id=1671251640]
+event_name = "event:/TryOpenDoor"
+event_guid = "{f9ecf8d4-16ee-48a3-ab11-6de00fb50b8d}"
 
 [node name="Lights" type="Node3D" parent="Room" unique_id=1939149820]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5917645, 0, 7.336006)

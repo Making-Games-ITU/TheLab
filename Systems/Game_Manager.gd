@@ -9,6 +9,8 @@ var _cured = GameStats.cured
 @onready var CorpseShake : AnimationPlayer = $"/root/Enviroment2/Room/Props/Prop_Corpse_Tube/Cylinder_004/Cylinder_010/Corpse/CorpseShake"
 @onready var GameOver : Control = $"/root/Enviroment2/Player/HUD/GameOverScreen"
 
+
+
 signal progression_update()
 
 func _ready() -> void:
@@ -41,8 +43,6 @@ func _set_danger_level() -> void:
 			danger = 0
 	
 	GameStats.danger_level = danger
-	
-	progression_update.emit()
 	#TODO: Set audio param to danger level here. 
 
 #Add a infection type for a given progression level here
@@ -99,6 +99,9 @@ func update_progression_level() -> void:
 			print("Level: 2 (Mutation)")
 		3:
 			GameStats.progression_level = 3
+			if not GameStats.vents_horror_event:
+				progression_update.emit()
+				GameStats.vents_horror_event = true
 			print("Level: 3 (Parasites & Mutation)")
 		4:
 			#reset for playtest
