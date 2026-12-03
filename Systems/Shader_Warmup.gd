@@ -9,7 +9,10 @@ signal finished
 @export var frames_to_render: int = 3
 @export var reveal_scene_gradually: bool = false
 @export var new_materials_per_frame: int = 2
+@export var warm_up_light_setups: bool = false
 const QUAD_SIZE := 0.01
+const WARMUP_LIGHT_MIN_RANGE := 2.0 # Comfortably past the quads, which sit 0.5 m in front of the camera
+const WARMUP_SPOT_MIN_ANGLE := 30.0
 const DISTANCE_FROM_CAMERA := 0.5
 const CANVAS_LAYER_INDEX := -100
 enum MaterialKind { NONE, SPATIAL, CANVAS }
@@ -110,10 +113,60 @@ func _warm_up(root: Node) -> void:
 	for i in frames_to_render:
 		await RenderingServer.frame_post_draw
 
+	if camera and warm_up_light_setups:
+		await _warm_up_light_setups(root, camera)
+
 	for node in temp_nodes:
 		node.queue_free()
 
 	print("Shaders preloaded")
+
+func _warm_up_light_setups(root: Node, camera: Camera3D) -> void:
+	var sources := _distinct_lights(root)
+	var setups: Array = [sources]
+	for source in sources:
+		if source.shadow_enabled and sources.size() > 1:
+			setups.append([source])
+	for setup in setups:
+		var lights: Array[Light3D] = []
+		for source in setup:
+			var light := _make_warmup_light(source)
+			camera.add_child(light)
+			lights.append(light)
+		for i in frames_to_render:
+			await RenderingServer.frame_post_draw
+		for light in lights:
+			light.queue_free()
+
+func _distinct_lights(root: Node) -> Array[Light3D]:
+	var by_setup := {}
+	for node in root.find_children("*", "Light3D", true, false):
+		var light := node as Light3D
+		var setup := "%s|%s|%s" % [light.get_class(), light.shadow_enabled, light.light_projector != null]
+		var omni := light as OmniLight3D
+		if omni:
+			setup += "|%d" % omni.omni_shadow_mode
+		if not by_setup.has(setup):
+			by_setup[setup] = light
+	var result: Array[Light3D] = []
+	result.assign(by_setup.values())
+	return result
+
+func _make_warmup_light(source: Light3D) -> Light3D:
+	var light := source.duplicate(0) as Light3D
+	for child in light.get_children():
+		child.free()
+	light.visible = true
+	light.top_level = false
+	light.transform = Transform3D.IDENTITY
+	var omni := light as OmniLight3D
+	if omni:
+		omni.omni_range = maxf(omni.omni_range, WARMUP_LIGHT_MIN_RANGE)
+	var spot := light as SpotLight3D
+	if spot:
+		spot.spot_range = maxf(spot.spot_range, WARMUP_LIGHT_MIN_RANGE)
+		spot.spot_angle = maxf(spot.spot_angle, WARMUP_SPOT_MIN_ANGLE)
+	return light
 
 # Collects materials from every node under root, hidden ones included
 func _collect_materials(root: Node, spatial: Array[Material], canvas: Array[Material]) -> void:

@@ -1130,6 +1130,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8456554, 0, -4.136529)
 
 [node name="Corpse2" parent="Room/Props" unique_id=852473659 instance=ExtResource("27_h64ul")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7.9020357, -0.124072075, -4.55774)
+visible = false
 
 [node name="Env_Pit" parent="Room/Props/Corpse2/Armature" parent_id_path=PackedInt32Array(852473659, 2121448561) index="1" unique_id=139446197 instance=ExtResource("28_y41we")]
 transform = Transform3D(-4.371139e-10, 0, 0.01, 7.54979e-10, 0.01, 3.3001178e-17, -0.01, 7.54979e-10, -4.371139e-10, 0.00025868416, 0.0012407209, -0.0009789392)
@@ -1143,6 +1144,7 @@ transform = Transform3D(1, 0, 3.496911e-07, 0, 1, 0, -3.496911e-07, 0, 1, 2.5584
 
 [node name="Prop_Corpse_Tube" parent="Room/Props" unique_id=1507349415 instance=ExtResource("30_ydj5n")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.9501696, 3.7467136, -4.552022)
+visible = false
 
 [node name="Env_Table_Sink" parent="Room/Props" unique_id=1923583669 instance=ExtResource("31_fw7q4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.44899845, 0.033261806, -6.2114015)

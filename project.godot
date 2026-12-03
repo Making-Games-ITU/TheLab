@@ -14,7 +14,9 @@ General/banks_path="res://Audio/FMODBanks/Desktop"
 
 [application]
 
-config/name="The LaB"
+config/name="Null Strain"
+config/description="You doomed the world; now you must research a cure. Experiment with unconventional methods in Null Strain, a knowledge-based horror game set in a failing lab on the moon."
+config/version="0.1.0"
 run/main_scene="uid://qnbpxqp3itbv"
 config/use_custom_user_dir=true
 config/custom_user_dir_name="Floppy"
