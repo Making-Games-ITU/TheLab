@@ -112,7 +112,7 @@ func update_progression_level() -> void:
 	
 	if GameStats.body_disposed == 10:
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-		GameOver.visible = true
+		game_over_screen.visible = true
 	
 	#progression currently matches the amount of cured bodies. Will only progress if the player succesfully cures a body (or later maybe X bodies)
 	match _cured:
@@ -211,9 +211,9 @@ func _check_body_state() -> void:
 		corpse_shake.play("shaking")
 	if GameStats.body_state == 6:
 		GameStats.body_unusable = true
-		Corpse.explode_current_body()
+		corpse.explode_current_body()
 		await get_tree().create_timer(4.0).timeout
-		CorpseShake.play("RESET")
+		corpse_shake.play("RESET")
 
 func _reset_game() -> void:
 	get_tree().reload_current_scene()
