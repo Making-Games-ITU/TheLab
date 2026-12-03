@@ -43,12 +43,12 @@ func _inject() -> void:
 		_Inject_Needle()
 		GameStats.vial_in_animation = true
 		anim.play("close")
+		AudioManager.one_shot(sound_emitter)
 		await anim.animation_finished
 		GameManager.check_if_successful()
 		VialStats.empty_vial()
 		VialStats._update_liquid()
 		sampler_inject_pressed.emit()
-		AudioManager.one_shot(sound_emitter)
 		print("Serum injected")
 		anim.play("open")
 		GameStats.vial_in_animation = false

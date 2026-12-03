@@ -77,6 +77,7 @@ func _set_danger_level() -> void:
 			danger = 0
 	
 	GameStats.danger_level = danger
+	ambient_emitter.set_parameter("ProgressionLevel", GameStats.danger_level)
 	#TODO: Set audio param to danger level here. 
 
 #Add a infection type for a given progression level here
@@ -119,12 +120,14 @@ func get_body_state() -> void:
 			corpse.change_character_sickness_level(0.7)
 		_: #Add new stages here
 			GameStats.body_state = 3 # neutral
-
+		
+	_set_danger_level()
+	
 var enemies_spawned = false
 func update_progression_level() -> void:
 	progress()
 	
-	if GameStats.body_disposed == 1 && enemies_spawned == false:
+	if GameStats.body_disposed == 10 && enemies_spawned == false:
 	
 			light_controller.turn_off_all_lights()
 			light_controller.turn_off_all_machines()
@@ -155,7 +158,7 @@ func update_progression_level() -> void:
 			GameStats.progression_level = 0
 			GameStats.cured = 0
 			print("Level: 0 (healthy)")
-	ambient_emitter.set_parameter("ProgressionLevel", GameStats.progression_level)
+	
 
 
 func check_if_successful() -> void:
@@ -238,6 +241,7 @@ func _check_body_state() -> void:
 		corpse_shake.play("RESET")
 
 func _reset_game() -> void:
+	GameStats.is_game_over = false
 	get_tree().reload_current_scene()
 
 func game_over() -> void:
