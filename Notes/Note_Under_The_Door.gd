@@ -2,6 +2,7 @@ extends Note_Interactions
 @export var character_ref : Character 
 @export var collision_shape: CollisionShape3D
 @export var animation : AnimationPlayer
+@export var slide_sfx : FmodEventEmitter3D
 var already_read : bool = false
 
 func _ready() -> void:
@@ -12,6 +13,7 @@ func _ready() -> void:
 	request_reading_sentence.on_finished = func(): 
 		show()
 		animation.play("slide_paper")
+		slide_sfx.play_one_shot()
 		collision_shape.set_deferred("disabled", false)
 		character_ref.animation.play("focus_on_note")
 
