@@ -16144,9 +16144,7 @@ text = "To use the pipette:
 
 -	Insert the flask into the bottom slot
 -	Insert the vial into the left slot
--	Type the ml amount
--	Press start
-Tip: The quantity selector is not operative due to a lack of maintenance. Add any quantity; whatever would work fine, just bigger than 0."
+-	Press start"
 
 [node name="Area3D" type="Area3D" parent="Room/Interactables/Pipette/Pipette_Note" unique_id=1145594211]
 transform = Transform3D(1, -2.9802322e-08, 3.7252903e-09, 2.9802322e-08, 1.0000001, 6.519258e-09, 3.7252903e-09, -4.656613e-09, 1, 0, 0, 0)
@@ -18166,7 +18164,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2550454, 2.6475177, -11.17
 mesh = SubResource("ArrayMesh_d113q")
 
 [node name="Lower_Rotor" type="MeshInstance3D" parent="Room/Lights/Env_Machine_Surgical/Surgical_Machine" unique_id=1131787580]
-transform = Transform3D(0.99770564, 0, 0.06760635, 0, 1, 0, -0.06760635, 0, 0.99770564, -4.7683716e-07, -0.7489284, 4.7683716e-07)
+transform = Transform3D(0.9977056, 0, 0.06760635, 0, 1, 0, -0.06760635, 0, 0.9977056, -4.7683716e-07, -0.7489284, 4.7683716e-07)
 mesh = SubResource("ArrayMesh_biv0e")
 
 [node name="Top_Rotor" type="MeshInstance3D" parent="Room/Lights/Env_Machine_Surgical/Surgical_Machine" unique_id=575798141]
