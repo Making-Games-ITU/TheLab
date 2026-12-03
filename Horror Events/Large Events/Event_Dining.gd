@@ -30,8 +30,7 @@ class_name Event_Dining
 func _ready() -> void:
 	flashlight_trigger_box.on_enter.connect(_turn_off_flashlight_grounded)
 	final_trigger_box.on_enter.connect(_character_eating_scare)
-	await get_tree().create_timer(second_to_start).timeout
-	start_event()
+	GameManager.final_scene.connect(start_event)
 	
 
 func _turn_off_flashlight_grounded():

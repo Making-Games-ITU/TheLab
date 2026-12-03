@@ -37,6 +37,8 @@ var vent_8: Horror_Event:
 
 signal progression_update()
 
+signal final_scene()
+
 ## Returns the node at path under the current scene, or null (with an error) if the game scene isn't loaded
 func _get_scene_node(path: NodePath) -> Node:
 	var scene := get_tree().current_scene
@@ -129,6 +131,7 @@ func update_progression_level() -> void:
 	
 	if GameStats.body_disposed == 10 && enemies_spawned == false:
 	
+			await get_tree().create_timer(4.0).timeout
 			light_controller.turn_off_all_lights()
 			light_controller.turn_off_all_machines()
 			await get_tree().create_timer(4.0).timeout
@@ -154,10 +157,8 @@ func update_progression_level() -> void:
 				GameStats.vents_horror_event = true
 			print("Level: 3 (Parasites & Mutation)")
 		4:
-			#reset for playtest
-			GameStats.progression_level = 0
-			GameStats.cured = 0
-			print("Level: 0 (healthy)")
+			final_scene.emit() 
+			print("Level: 4 final scene")
 	
 
 
