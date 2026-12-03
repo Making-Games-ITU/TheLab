@@ -15,7 +15,7 @@ var targ: Vector3
 
 
 func _physics_process(delta: float) -> void:
-	#if(hunting == false || GameStats.) : return
+	if(hunting == false || GameStats.is_game_over) : return
 	targ = target.global_position
 	agent.target_position = targ
 	
@@ -27,13 +27,16 @@ func _physics_process(delta: float) -> void:
 		move_and_slide()
 		return
 		
-	if(global_position.distance_to(target.global_position) < 1.25):
+	if(global_position.distance_to(target.global_position) < 1.25 && GameStats.is_game_over == false):
 		animation.stop()
 		print("Jumpscare")
 		camera.make_current()
 		%Glitch.show()
 		horror_scare_sound_emitter.play()
-		
+		GameStats.is_game_over = true
+		await get_tree().create_timer(3).timeout
+		GameManager.game_over()
+
 
 	var direction = global_position.direction_to(next_loc)
 

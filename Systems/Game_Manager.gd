@@ -12,6 +12,10 @@ const AMBIENT_PATH := ^"Ambient"
 const CORPSE_PATH := ^"Room/NavigationRegion3D/Props/Prop_Corpse_Tube/Cylinder_004/Cylinder_010/Corpse"
 const CORPSE_SHAKE_PATH := ^"Room/NavigationRegion3D/Props/Prop_Corpse_Tube/Cylinder_004/Cylinder_010/Corpse/CorpseShake"
 const GAME_OVER_SCREEN_PATH := ^"Player/HUD/GameOverScreen"
+const LIGHT_CONTROLLER_PATH := ^"LightController"
+const PROP_VENT_5 := ^"Room/NavigationRegion3D/Props/Prop_Vent5"
+const PROP_VENT_6 := ^"Room/NavigationRegion3D/Props/Prop_Vent6"
+const PROP_VENT_8 := ^"Room/NavigationRegion3D/Props/Prop_Vent8"
 
 var ambient_emitter: FmodEventEmitter3D:
 	get: return _get_scene_node(AMBIENT_PATH) as FmodEventEmitter3D
@@ -21,6 +25,15 @@ var corpse_shake: AnimationPlayer:
 	get: return _get_scene_node(CORPSE_SHAKE_PATH) as AnimationPlayer
 var game_over_screen: Control:
 	get: return _get_scene_node(GAME_OVER_SCREEN_PATH) as Control
+var light_controller: LightController:
+	get: return _get_scene_node(LIGHT_CONTROLLER_PATH) as LightController
+var vent_5: Horror_Event:
+	get: return _get_scene_node(PROP_VENT_5) as Horror_Event
+var vent_6: Horror_Event:
+	get: return _get_scene_node(PROP_VENT_6) as Horror_Event
+var vent_8: Horror_Event:
+	get: return _get_scene_node(PROP_VENT_8) as Horror_Event
+
 
 signal progression_update()
 
@@ -107,12 +120,21 @@ func get_body_state() -> void:
 		_: #Add new stages here
 			GameStats.body_state = 3 # neutral
 
+var enemies_spawned = false
 func update_progression_level() -> void:
 	progress()
 	
-	if GameStats.body_disposed == 10:
-		GameStats.is_game_over = true
-		game_over()
+	if GameStats.body_disposed == 1 && enemies_spawned == false:
+	
+			light_controller.turn_off_all_lights()
+			light_controller.turn_off_all_machines()
+			await get_tree().create_timer(4.0).timeout
+			vent_5.start_event()
+			await get_tree().create_timer(6.0).timeout
+			vent_6.start_event()
+			await get_tree().create_timer(3.0).timeout
+			vent_8.start_event()
+			enemies_spawned = true
 	
 	#progression currently matches the amount of cured bodies. Will only progress if the player succesfully cures a body (or later maybe X bodies)
 	match _cured:
@@ -219,9 +241,8 @@ func _reset_game() -> void:
 	get_tree().reload_current_scene()
 
 func game_over() -> void:
-	if GameStats.is_game_over:
-		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-		game_over_screen.visible = true
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	game_over_screen.visible = true
 
 func _on_button_pressed() -> void:
 	_reset_game()

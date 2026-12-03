@@ -52,4 +52,5 @@ process_material = SubResource("ParticleProcessMaterial_mn2gu")
 draw_pass_1 = SubResource("QuadMesh_er35a")
 
 [node name="FmodEventEmitter3D" type="FmodEventEmitter3D" parent="." index="2" unique_id=924527024]
-event_guid = "{00000065-0020-0000-5500-000042000000}"
+event_name = "event:/MetalFrameFall"
+event_guid = "{bcecaef9-547b-45d6-8ee3-7d7f69e4d7c5}"
