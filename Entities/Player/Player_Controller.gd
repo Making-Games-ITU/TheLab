@@ -96,7 +96,7 @@ func _update_vial_visibility() -> void:
 
 func _physics_process(_delta: float) -> void:
 	_check_for_interactable()
-	if not PlayerStats.is_sitting and not PlayerStats.is_analyzing and not PlayerStats.is_reading and not PlayerStats.in_cutscene and not PlayerStats.is_typing:
+	if not PlayerStats.is_sitting and not PlayerStats.is_analyzing and not PlayerStats.is_reading and not PlayerStats.in_cutscene and not PlayerStats.is_typing and not GameStats.is_game_over:
 		_movement_input()
 		_handleStepsSFX()
 		move_and_slide()

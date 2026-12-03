@@ -111,8 +111,8 @@ func update_progression_level() -> void:
 	progress()
 	
 	if GameStats.body_disposed == 10:
-		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-		game_over_screen.visible = true
+		GameStats.is_game_over = true
+		game_over()
 	
 	#progression currently matches the amount of cured bodies. Will only progress if the player succesfully cures a body (or later maybe X bodies)
 	match _cured:
@@ -218,6 +218,10 @@ func _check_body_state() -> void:
 func _reset_game() -> void:
 	get_tree().reload_current_scene()
 
+func game_over() -> void:
+	if GameStats.is_game_over:
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+		game_over_screen.visible = true
 
 func _on_button_pressed() -> void:
 	_reset_game()

@@ -7,6 +7,7 @@ var danger_level: int = 0
 var cured = 0
 var body_disposed = 0
 var vents_horror_event : bool = false 
+var is_game_over : bool = false
 
 # Where the vial is
 enum VialLocation { NONE, PLAYER, SAMPLER, CENTRIFUGE, MICROSCOPE, PIPETTE }
