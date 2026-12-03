@@ -59,12 +59,11 @@ func _set_danger_level() -> void:
 		3: #Both 
 			danger = 2
 			danger += GameStats.body_state - 3
+			
 		_: #Add new stages here
 			danger = 0
 	
 	GameStats.danger_level = danger
-	
-	progression_update.emit()
 	#TODO: Set audio param to danger level here. 
 
 #Add a infection type for a given progression level here
@@ -110,6 +109,11 @@ func get_body_state() -> void:
 
 func update_progression_level() -> void:
 	progress()
+	
+	if GameStats.body_disposed == 10:
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+		GameOver.visible = true
+	
 	#progression currently matches the amount of cured bodies. Will only progress if the player succesfully cures a body (or later maybe X bodies)
 	match _cured:
 		1:
@@ -120,6 +124,9 @@ func update_progression_level() -> void:
 			print("Level: 2 (Mutation)")
 		3:
 			GameStats.progression_level = 3
+			if not GameStats.vents_horror_event:
+				progression_update.emit()
+				GameStats.vents_horror_event = true
 			print("Level: 3 (Parasites & Mutation)")
 		4:
 			#reset for playtest
@@ -130,6 +137,10 @@ func update_progression_level() -> void:
 
 
 func check_if_successful() -> void:
+	if GameStats.body_unusable:
+		print("Unusable body")
+		return
+	
 	if GameStats.body_state == 1:
 		print("Already cured")
 		return
@@ -137,7 +148,7 @@ func check_if_successful() -> void:
 	# Vial is damaged = bad
 	if VialStats.damaged:
 		GameStats.body_state += 1
-		_check_game_over()
+		_check_body_state()
 		return
 		
 	var no_chemicals = true
@@ -148,7 +159,7 @@ func check_if_successful() -> void:
 			no_chemicals = false
 			if not VialStats.chemicals[key].integrated:
 				GameStats.body_state += 1
-				_check_game_over()
+				_check_body_state()
 				return
 	
 	if no_chemicals:
@@ -186,11 +197,11 @@ func _check_if_cured() -> void:
 func _check_wrong_chemical(chemical : VialStats.Composite) -> void:
 	if VialStats.chemicals[chemical].quantity > 0.0:
 		GameStats.body_state += 1
-		_check_game_over()
+		_check_body_state()
 	else:
 		GameStats.body_state = 1
 
-func _check_game_over() -> void:
+func _check_body_state() -> void:
 	print(GameStats.body_state)
 	var sickness : float = 1.0 -(GameStats.body_state/6.0)
 	print(sickness)
@@ -199,6 +210,14 @@ func _check_game_over() -> void:
 	if GameStats.body_state == 5:
 		corpse_shake.play("shaking")
 	if GameStats.body_state == 6:
-		game_over_screen.visible = true
-		await get_tree().create_timer(2.0).timeout
-		get_tree().quit()
+		GameStats.body_unusable = true
+		Corpse.explode_current_body()
+		await get_tree().create_timer(4.0).timeout
+		CorpseShake.play("RESET")
+
+func _reset_game() -> void:
+	get_tree().reload_current_scene()
+
+
+func _on_button_pressed() -> void:
+	_reset_game()

@@ -6,6 +6,7 @@ var progression_level: int = 0
 var danger_level: int = 0 
 var cured = 0
 var body_disposed = 0
+var vents_horror_event : bool = false 
 
 # Where the vial is
 enum VialLocation { NONE, PLAYER, SAMPLER, CENTRIFUGE, MICROSCOPE, PIPETTE }
@@ -18,6 +19,7 @@ var body_ID: String = ""
 var body_exists: bool = false
 var body_state: int = 3 # from 1 to 5, 1 healthy, 5 near death
 var toggle_sample_collector: bool = true # what for? not clear
+var body_unusable : bool = false
 
 
 # Pipette
