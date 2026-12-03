@@ -12034,7 +12034,6 @@ collide_with_areas = true
 
 [node name="PSXMesh2" type="MeshInstance3D" parent="Player/Head/Camera3D" unique_id=204571253]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1526204, 0, -1.11496)
-visible = false
 extra_cull_margin = 16384.0
 mesh = SubResource("QuadMesh_vweq0")
 
@@ -18127,7 +18126,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2550454, 2.6475177, -11.17
 mesh = SubResource("ArrayMesh_d113q")
 
 [node name="Lower_Rotor" type="MeshInstance3D" parent="Room/Lights/Env_Machine_Surgical/Surgical_Machine" unique_id=1131787580]
-transform = Transform3D(0.9977061, 0, 0.06760638, 0, 1, 0, -0.06760638, 0, 0.9977061, -4.7683716e-07, -0.7489284, 4.7683716e-07)
+transform = Transform3D(0.99770606, 0, 0.06760638, 0, 1, 0, -0.06760638, 0, 0.99770606, -4.7683716e-07, -0.7489284, 4.7683716e-07)
 mesh = SubResource("ArrayMesh_biv0e")
 
 [node name="Top_Rotor" type="MeshInstance3D" parent="Room/Lights/Env_Machine_Surgical/Surgical_Machine" unique_id=575798141]
