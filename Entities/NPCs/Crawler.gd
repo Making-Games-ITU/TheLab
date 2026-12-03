@@ -7,7 +7,7 @@ class_name Crawler
 @export var camera : Camera3D
 @export var Speed: float = 0.5
 @export var horror_scare_sound_emitter : FmodEventEmitter2D
-
+@export var crawling_emitter : FmodEventEmitter3D
 var hunting : bool
 
 var targ: Vector3
@@ -53,4 +53,5 @@ func _physics_process(delta: float) -> void:
 
 func start_hunt() -> void:
 	show()
+	crawling_emitter.play()
 	hunting = true

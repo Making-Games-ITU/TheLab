@@ -822,3 +822,7 @@ transform = Transform3D(-0.9805197, 0, 0.19642061, 0, 1, 0, -0.19642061, 0, -0.9
 [node name="FmodEventEmitter2D" type="FmodEventEmitter2D" parent="." unique_id=628152848]
 event_name = "event:/Scream"
 event_guid = "{5f317fe1-9dad-4076-81c4-c415b38dc58b}"
+
+[node name="CrawlingEmitter3D" type="FmodEventEmitter3D" parent="." unique_id=314309415]
+event_name = "event:/Crawling"
+event_guid = "{29ef18d1-bd5f-415c-874f-c8b32d8f1228}"
