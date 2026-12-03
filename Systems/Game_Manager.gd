@@ -9,8 +9,8 @@ var _cured = GameStats.cured
 # Game scene nodes are therefore looked up when used (relative to the current scene root),
 # not in @onready, which would fail and leave them null for the rest of the session.
 const AMBIENT_PATH := ^"Ambient"
-const CORPSE_PATH := ^"Room/Props/Prop_Corpse_Tube/Cylinder_004/Cylinder_010/Corpse"
-const CORPSE_SHAKE_PATH := ^"Room/Props/Prop_Corpse_Tube/Cylinder_004/Cylinder_010/Corpse/CorpseShake"
+const CORPSE_PATH := ^"Room/NavigationRegion3D/Props/Prop_Corpse_Tube/Cylinder_004/Cylinder_010/Corpse"
+const CORPSE_SHAKE_PATH := ^"Room/NavigationRegion3D/Props/Prop_Corpse_Tube/Cylinder_004/Cylinder_010/Corpse/CorpseShake"
 const GAME_OVER_SCREEN_PATH := ^"Player/HUD/GameOverScreen"
 
 var ambient_emitter: FmodEventEmitter3D:

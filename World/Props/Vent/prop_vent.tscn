@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://dp6lhs10ky1dy" path="res://World/Props/Vent/Prop_Vent.fbx" id="1_yerqu"]
 [ext_resource type="Texture2D" uid="uid://dme3rs0s5x0w3" path="res://World/Props/Vent/Smoke/T_smoke_flipbook.png" id="2_ipvy6"]
+[ext_resource type="Script" uid="uid://o6i6es2cg78d" path="res://World/Props/Vent/EnemySpawner.gd" id="3_ye4f5"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ye4f5"]
 transparency = 1
@@ -35,7 +36,10 @@ anim_speed_max = 1.0
 
 [sub_resource type="QuadMesh" id="QuadMesh_er35a"]
 
-[node name="Prop_Vent" unique_id=1987298839 instance=ExtResource("1_yerqu")]
+[node name="Prop_Vent" unique_id=1987298839 node_paths=PackedStringArray("vent", "vent_break_sound") instance=ExtResource("1_yerqu")]
+script = ExtResource("3_ye4f5")
+vent = NodePath("Vent/Vent_001")
+vent_break_sound = NodePath("FmodEventEmitter3D")
 
 [node name="GPUParticles3D" type="GPUParticles3D" parent="." index="0" unique_id=362940462]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.2292347)
@@ -46,3 +50,6 @@ amount_ratio = 0.7
 lifetime = 2.0
 process_material = SubResource("ParticleProcessMaterial_mn2gu")
 draw_pass_1 = SubResource("QuadMesh_er35a")
+
+[node name="FmodEventEmitter3D" type="FmodEventEmitter3D" parent="." index="2" unique_id=924527024]
+event_guid = "{00000065-0020-0000-5500-000042000000}"
