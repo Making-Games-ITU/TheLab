@@ -242,8 +242,7 @@ func _check_body_state() -> void:
 		corpse_shake.play("RESET")
 
 func _reset_game() -> void:
-	GameStats.is_game_over = false
-	get_tree().reload_current_scene()
+	get_tree().quit()
 
 func game_over() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
