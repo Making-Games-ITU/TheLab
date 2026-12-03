@@ -1,12 +1,10 @@
 name: Build desktop (downloadable)
 
-# Builds the offline Windows version (FMOD enabled) and uploads it as
-# a downloadable artifact (Actions run page -> Artifacts). Nothing is published.
 on:
-  workflow_dispatch:       
+  workflow_dispatch:
   push:
     branches:
-      - main               
+      - main
   pull_request:
     branches:
       - main
@@ -24,6 +22,9 @@ jobs:
     runs-on: ubuntu-latest
     container:
       image: barichello/godot-ci:4.7.2
+    defaults:
+      run:
+        shell: bash # Needed for PIPESTATUS, to get Godot's exit code through tee
     strategy:
       fail-fast: false
       matrix:
@@ -31,6 +32,8 @@ jobs:
           - name: windows
             preset: "Windows Desktop"
             file: TheLab.exe
+            # Files the game can't run without. The FMOD GDExtension export copies its libs next to the exe.
+            required: TheLab.pck fmod.dll fmodstudio.dll libGodotFmod.windows.template_release.x86_64.dll
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -40,25 +43,91 @@ jobs:
           mkdir -v -p ~/.local/share/godot/export_templates
           mv /root/.local/share/godot/export_templates/${GODOT_VERSION}.stable ~/.local/share/godot/export_templates/${GODOT_VERSION}.stable
 
-      # The FMOD *editor* plugin segfaults the headless editor during import.
-      # Exported games don't use it (the GDExtension and autoload stay), so
-      # switch it off in this CI checkout only.
-      - name: Disable FMOD editor plugin (CI only)
+      # The FMOD *editor* plugin segfaults the headless editor during import, so it is
+      # switched off for the import only (in this CI checkout, project.godot is restored after).
+      - name: Disable FMOD editor plugin for import (CI only)
         run: |
+          cp project.godot project.godot.ci-backup
           sed -i 's#"res://addons/fmod/plugin\.cfg"##' project.godot
           grep -n "enabled" project.godot
 
+      # Not fatal on its own, since the export re-imports anything missing, but no longer silent
       - name: Import project resources
-        run: godot --headless --import || true
-
-      - name: Export ${{ matrix.name }} build
         run: |
-          mkdir -v -p "build/${{ matrix.name }}"
-          godot --headless --export-release "${{ matrix.preset }}" "$(pwd)/build/${{ matrix.name }}/${{ matrix.file }}" \
-            || echo "::warning::godot export exited non-zero (exit $?)"
-          test -f "build/${{ matrix.name }}/${{ matrix.file }}" \
-            || { echo "::error::Export did not produce ${{ matrix.file }}. Is the preset name correct?"; exit 1; }
-          find "build/${{ matrix.name }}" -type f | sort
+          mkdir -p logs
+          set +e
+          godot --headless --import 2>&1 | tee logs/import.log
+          code=${PIPESTATUS[0]}
+          if [ "$code" -ne 0 ]; then
+            echo "::warning::godot --import exited with code $code (see import.log in the logs artifact)"
+          fi
+
+      # The export needs the plugin: it loads the FMOD banks into the editor and registers
+      # FMOD's export plugin. Without the banks, FMOD emitters in the scenes can't find their
+      # events and the export segfaults partway through writing the pack.
+      - name: Re-enable FMOD editor plugin for export
+        run: |
+          mv project.godot.ci-backup project.godot
+          grep -n "enabled" project.godot
+
+      # Records Godot's exit code instead of failing right away, so the build can still be
+      # checked (and uploaded if complete). The last step fails the run if the code was not 0.
+      - name: Export ${{ matrix.name }} build
+        id: export
+        run: |
+          mkdir -v -p "build/${{ matrix.name }}" logs
+          set +e
+          godot --headless --export-release "${{ matrix.preset }}" "$(pwd)/build/${{ matrix.name }}/${{ matrix.file }}" 2>&1 | tee logs/export.log
+          code=${PIPESTATUS[0]}
+          echo "exit_code=$code" >> "$GITHUB_OUTPUT"
+          if [ "$code" -ne 0 ]; then
+            echo "::error::godot export exited with code $code. Last 50 lines of its output:"
+            tail -n 50 logs/export.log
+          fi
+
+      - name: Verify build
+        run: |
+          dir="build/${{ matrix.name }}"
+          echo "Exported files:"
+          find "$dir" -type f -exec ls -l {} \;
+
+          if compgen -G "$dir/*.pck-*" > /dev/null; then
+            echo "::error::Found an unfinished temporary pack file. Godot crashed while writing the pack."
+          fi
+
+          missing=0
+          for f in ${{ matrix.file }} ${{ matrix.required }}; do
+            if [ ! -s "$dir/$f" ]; then
+              echo "::error::Missing or empty in build: $f"
+              missing=1
+            fi
+          done
+          [ "$missing" -eq 0 ] || exit 1
+
+          pck="$dir/${{ matrix.file }}"
+          pck="${pck%.exe}.pck"
+          magic=$(head -c 4 "$pck")
+          if [ "$magic" != "GDPC" ]; then
+            echo "::error::$pck is not a Godot pack file"
+            exit 1
+          fi
+          pack_format=$(od -An -t u4 -j 4 -N 4 "$pck" | tr -d ' ')
+          size=$(stat -c %s "$pck")
+          if [ "$pack_format" -ge 3 ]; then
+            dir_offset=$(od -An -t u8 -j 32 -N 8 "$pck" | tr -d ' ')
+            if [ "$dir_offset" -eq 0 ] || [ "$dir_offset" -ge "$size" ]; then
+              echo "::error::$pck is incomplete (file-list offset $dir_offset, size $size bytes). Godot likely crashed while writing it."
+              exit 1
+            fi
+          fi
+
+          for path in Scenes/MainMenu.tscn Scenes/Game.tscn Audio/FMODBanks/Desktop/Master.bank; do
+            if ! grep -aq "$path" "$pck"; then
+              echo "::error::$path is not in $pck"
+              exit 1
+            fi
+          done
+          echo "Build verified: pack format $pack_format, $((size / 1048576)) MB pack"
 
       - name: Upload build
         uses: actions/upload-artifact@v7
@@ -66,3 +135,18 @@ jobs:
           name: ${{ env.GAME_NAME }}-${{ matrix.name }}
           path: build/${{ matrix.name }}
           retention-days: 7
+
+      - name: Upload Godot logs
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ env.GAME_NAME }}-${{ matrix.name }}-logs
+          path: logs
+          retention-days: 7
+          if-no-files-found: ignore
+
+      - name: Fail if Godot crashed during export
+        if: steps.export.outputs.exit_code != '0'
+        run: |
+          echo "::error::Godot exited with code ${{ steps.export.outputs.exit_code }} during export. The build passed verification and was uploaded, but check export.log in the logs artifact."
+          exit 1

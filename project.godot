@@ -31,7 +31,6 @@ PlayerStats="*uid://dn02qfwgu1uur"
 FmodManager="*uid://cds10pm7hwn3p"
 GameStats="*uid://ct1dqcskn76yb"
 VialStats="*uid://dvtfql07hor2"
-NoteReader="*uid://dhp3l6bsot3qa"
 GameManager="*uid://cwlp16ommdbfg"
 
 [display]
@@ -116,3 +115,4 @@ scaling_3d/mode=5
 scaling_3d/mode.ios=5
 scaling_3d/mode.macos=5
 scaling_3d/fsr_sharpness=0.25
+environment/defaults/default_clear_color=Color(0, 0, 0, 1)

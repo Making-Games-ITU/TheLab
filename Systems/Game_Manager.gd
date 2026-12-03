@@ -4,12 +4,35 @@ extends Node
 # var _clear_timer : Timer
 var _progression_level = GameStats.progression_level
 var _cured = GameStats.cured
-@onready var ambientEmmiter = $"/root/Enviroment2/Ambient"
-@onready var Corpse : Corpse_Selection = $"/root/Enviroment2/Room/Props/Prop_Corpse_Tube/Cylinder_004/Cylinder_010/Corpse"
-@onready var CorpseShake : AnimationPlayer = $"/root/Enviroment2/Room/Props/Prop_Corpse_Tube/Cylinder_004/Cylinder_010/Corpse/CorpseShake"
-@onready var GameOver : Control = $"/root/Enviroment2/Player/HUD/GameOverScreen"
+
+# GameManager is an autoload, so it already exists in the main menu, before Game.tscn is loaded.
+# Game scene nodes are therefore looked up when used (relative to the current scene root),
+# not in @onready, which would fail and leave them null for the rest of the session.
+const AMBIENT_PATH := ^"Ambient"
+const CORPSE_PATH := ^"Room/Props/Prop_Corpse_Tube/Cylinder_004/Cylinder_010/Corpse"
+const CORPSE_SHAKE_PATH := ^"Room/Props/Prop_Corpse_Tube/Cylinder_004/Cylinder_010/Corpse/CorpseShake"
+const GAME_OVER_SCREEN_PATH := ^"Player/HUD/GameOverScreen"
+
+var ambient_emitter: FmodEventEmitter3D:
+	get: return _get_scene_node(AMBIENT_PATH) as FmodEventEmitter3D
+var corpse: Corpse_Selection:
+	get: return _get_scene_node(CORPSE_PATH) as Corpse_Selection
+var corpse_shake: AnimationPlayer:
+	get: return _get_scene_node(CORPSE_SHAKE_PATH) as AnimationPlayer
+var game_over_screen: Control:
+	get: return _get_scene_node(GAME_OVER_SCREEN_PATH) as Control
 
 signal progression_update()
+
+## Returns the node at path under the current scene, or null (with an error) if the game scene isn't loaded
+func _get_scene_node(path: NodePath) -> Node:
+	var scene := get_tree().current_scene
+	var node: Node = null
+	if scene:
+		node = scene.get_node_or_null(path)
+	if node == null:
+		push_error("GameManager: %s not found in the current scene" % path)
+	return node
 
 func _ready() -> void:
 	progress()
@@ -60,28 +83,27 @@ func get_infection_type() -> void:
 
 #Add a body state for a given progression level here
 func get_body_state() -> void:
-	CorpseShake.play("RESET")
+	corpse_shake.play("RESET")
 	progress()
 	match _progression_level:
 		0: #Control (Healthy)
 			GameStats.body_state = 1 # cured
 			GameStats.cured += 1
 			
-			Corpse.change_character(Corpse_Selection.gender_enum.Female, SurfaceData.sickness_enum.M)
-			Corpse.change_character_sickness_level(1)
+			corpse.change_character(Corpse_Selection.gender_enum.Female, SurfaceData.sickness_enum.M)
+			corpse.change_character_sickness_level(1)
 		1: #Parasites 
 			GameStats.body_state = 3 # neutral
-		
-			Corpse.change_character(Corpse_Selection.gender_enum.Male, SurfaceData.sickness_enum.P)
-			Corpse.change_character_sickness_level(0.7)
+			corpse.change_character(Corpse_Selection.gender_enum.Male, SurfaceData.sickness_enum.P)
+			corpse.change_character_sickness_level(0.7)
 		2: #Mutation 
 			GameStats.body_state = 3 # neutral
-			Corpse.change_character(Corpse_Selection.gender_enum.Female, SurfaceData.sickness_enum.M)
-			Corpse.change_character_sickness_level(0.7)
+			corpse.change_character(Corpse_Selection.gender_enum.Female, SurfaceData.sickness_enum.M)
+			corpse.change_character_sickness_level(0.7)
 		3: #Both 
 			GameStats.body_state = 3 # neutral
-			Corpse.change_character(Corpse_Selection.gender_enum.Male, SurfaceData.sickness_enum.PM)
-			Corpse.change_character_sickness_level(0.7)
+			corpse.change_character(Corpse_Selection.gender_enum.Male, SurfaceData.sickness_enum.PM)
+			corpse.change_character_sickness_level(0.7)
 		_: #Add new stages here
 			GameStats.body_state = 3 # neutral
 
@@ -111,8 +133,7 @@ func update_progression_level() -> void:
 			GameStats.progression_level = 0
 			GameStats.cured = 0
 			print("Level: 0 (healthy)")
-	
-	ambientEmmiter.set_parameter("ProgressionLevel", GameStats.progression_level)
+	ambient_emitter.set_parameter("ProgressionLevel", GameStats.progression_level)
 
 
 func check_if_successful() -> void:
@@ -168,7 +189,7 @@ func check_if_successful() -> void:
 	_check_if_cured()
 
 func _check_if_cured() -> void:
-	Corpse.change_character_sickness_level(1)
+	corpse.change_character_sickness_level(1)
 	_set_danger_level()
 	if GameStats.body_state == 1:
 		GameStats.cured += 1
@@ -184,10 +205,10 @@ func _check_body_state() -> void:
 	print(GameStats.body_state)
 	var sickness : float = 1.0 -(GameStats.body_state/6.0)
 	print(sickness)
-	Corpse.change_character_sickness_level(sickness)
+	corpse.change_character_sickness_level(sickness)
 	_set_danger_level()
 	if GameStats.body_state == 5:
-		CorpseShake.play("shaking")
+		corpse_shake.play("shaking")
 	if GameStats.body_state == 6:
 		GameStats.body_unusable = true
 		Corpse.explode_current_body()
