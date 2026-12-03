@@ -12605,7 +12605,7 @@ mesh = SubResource("ArrayMesh_jqbuk")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.01093483, -1.0005771, 0)
 mesh = SubResource("ArrayMesh_c008f")
 
-[node name="Corpse" type="Node3D" parent="Room/NavigationRegion3D/Props/Prop_Corpse_Tube/Cylinder_004/Cylinder_010" unique_id=1824012134 node_paths=PackedStringArray("male_head", "male_body", "male_explotion_body", "female_head", "female_body", "female_explotion_body", "blood_particle")]
+[node name="Corpse" type="Node3D" parent="Room/NavigationRegion3D/Props/Prop_Corpse_Tube/Cylinder_004/Cylinder_010" unique_id=1824012134 node_paths=PackedStringArray("male_head", "male_body", "male_explotion_body", "female_head", "female_body", "female_explotion_body", "blood_particle", "explosionSFX")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.6020322, 0)
 visible = false
 script = ExtResource("138_8v23g")
@@ -12620,6 +12620,7 @@ female_explotion_body = NodePath("Armature/Skeleton3D/female_body_exploded")
 female_textures = Array[ExtResource("139_ffck8")]([SubResource("Resource_8v23g")])
 female_textures_bloody = Array[ExtResource("139_ffck8")]([SubResource("Resource_tg0ye")])
 blood_particle = NodePath("Armature/Skeleton3D/GPUParticles3D2")
+explosionSFX = NodePath("Explosion")
 
 [node name="Armature" type="Node3D" parent="Room/NavigationRegion3D/Props/Prop_Corpse_Tube/Cylinder_004/Cylinder_010/Corpse" unique_id=2100207298]
 transform = Transform3D(-4.371139e-06, 0, -99.99999, 0, 99.99999, 0, 100, 0, -4.3711384e-06, 0, 0, 0)
