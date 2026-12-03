@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://ct1dqcskn76yb" path="res://Resources/Game_Stats.gd" id="2_grj4f"]
 [ext_resource type="Script" uid="uid://cs76saq3yyl3y" path="res://UI/MainMenu/UI_Options_Menu.gd" id="3_fw7q4"]
 [ext_resource type="PackedScene" uid="uid://d4yvwvd21kok" path="res://Audio/AudioNodes/AudioManager3D.tscn" id="4_7v4os"]
+[ext_resource type="Texture2D" uid="uid://buqo6o37gajno" path="res://UI/MainMenu/UI_MainMenu_Logo.png" id="4_drl2p"]
 [ext_resource type="PackedScene" uid="uid://bhcn0eyj5awrm" path="res://World/Props/Lamps/Ceiling Lamp/env_ceiling_lamp.tscn" id="5_2x1g0"]
 [ext_resource type="PackedScene" uid="uid://6g8r3exfe4vm" path="res://World/Props/Bin/Prop_Trashcan.tscn" id="5_ydj5n"]
 [ext_resource type="Texture2D" uid="uid://bd5isd7v832fw" path="res://UI/MainMenu/UI_Godot_logo.png" id="6_h64ul"]
@@ -648,7 +649,16 @@ offset_top = 50.0
 grow_horizontal = 2
 grow_vertical = 2
 
+[node name="TextureRect" type="TextureRect" parent="MainMenuUIManager/VBoxContainer" unique_id=144586380]
+custom_maximum_size = Vector2(-1, 200)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -30)
+texture = ExtResource("4_drl2p")
+stretch_mode = 4
+
 [node name="Title" type="RichTextLabel" parent="MainMenuUIManager/VBoxContainer" unique_id=250621021]
+visible = false
 custom_minimum_size = Vector2(500, 250)
 layout_mode = 2
 theme = SubResource("Theme_hatck")
