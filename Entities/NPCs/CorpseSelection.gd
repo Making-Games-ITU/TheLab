@@ -21,6 +21,9 @@ enum gender_enum {Male, Female}
 
 @export var blood_particle : GPUParticles3D
 
+@export var explosionSFX : FmodEventEmitter3D
+
+
 var current_body_material
 var current_head_material
 
@@ -110,6 +113,7 @@ func change_character(gender : gender_enum, sickness : SurfaceData.sickness_enum
 func explode_current_body() -> void:
 	var bloody_textures : Array[SurfaceData]
 	var tween = create_tween()
+	explosionSFX.play_one_shot()
 	tween.tween_method(func(value: float):
 		current_body.set_blend_shape_value(0, value),
 		0.0, 1.0, 3.5
