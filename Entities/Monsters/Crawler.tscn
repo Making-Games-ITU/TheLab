@@ -429,13 +429,14 @@ _data = {
 [sub_resource type="BoxShape3D" id="BoxShape3D_t4ntf"]
 size = Vector3(0.18457031, 0.35827637, 0.4972229)
 
-[node name="CharacterBody3D2" type="CharacterBody3D" unique_id=1723545325 node_paths=PackedStringArray("agent", "animation", "camera", "horror_scare_sound_emitter")]
+[node name="CharacterBody3D2" type="CharacterBody3D" unique_id=1723545325 node_paths=PackedStringArray("agent", "animation", "camera", "horror_scare_sound_emitter", "crawling_emitter")]
 visible = false
 script = ExtResource("1_tt4ak")
 agent = NodePath("NavigationAgent3D")
 animation = NodePath("Corpse/RootNode/Skeleton3D/AnimationPlayer")
 camera = NodePath("Camera3D")
 horror_scare_sound_emitter = NodePath("FmodEventEmitter2D")
+crawling_emitter = NodePath("CrawlingEmitter3D")
 
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=2090224547]
 path_max_distance = 2.01
