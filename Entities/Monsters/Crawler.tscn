@@ -440,7 +440,6 @@ crawling_emitter = NodePath("CrawlingEmitter3D")
 
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=2090224547]
 path_max_distance = 2.01
-debug_enabled = true
 debug_path_custom_color = Color(1, 0.33531845, 0.7224855, 1)
 debug_path_custom_point_size = 2.99
 
