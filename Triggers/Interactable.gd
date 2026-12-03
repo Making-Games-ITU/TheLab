@@ -14,6 +14,7 @@ signal interacted(interactor: Node)
 @export var outline_material: ShaderMaterial = preload("res://Shaders/Outline_Shader_Material.tres")
 @export var outline_meshes: Array[MeshInstance3D] = [] # In case multiple things in mesh
 var _original_overlays: Dictionary = {}
+var _original_next_passes: Dictionary = {}
 var _combined_overlays: Dictionary = {}
 
 #REMEMBER TO SET COLLISION LAYER IN THE INSPECTOR OF THE AREA3D NODE FOR INTERACTION TO BE DETECTED WITH RAYCAST.
@@ -34,7 +35,13 @@ func _set_outline(enabled: bool) -> void:
 			_original_overlays[m] = m.material_overlay
 		var original: Material = _original_overlays[m]
 
-		if not enabled:
+		if original and original.resource_local_to_scene:
+			# This overlay belongs to this mesh only (e.g. note text drawn from a ViewportTexture), so the
+			# outline is added as its next pass. A duplicate() of it renders blank in exported builds.
+			if not _original_next_passes.has(m):
+				_original_next_passes[m] = original.next_pass
+			original.next_pass = outline_material if enabled else _original_next_passes[m]
+		elif not enabled:
 			m.material_overlay = original
 		elif original == null:
 			m.material_overlay = outline_material

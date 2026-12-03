@@ -10,6 +10,7 @@ signal finished
 @export var reveal_scene_gradually: bool = false
 @export var new_materials_per_frame: int = 2
 const QUAD_SIZE := 0.01
+const REVEAL_PROGRESS_SHARE := 0.7 # Part of the loading bar for the gradual reveal; the quads fill the rest
 const DISTANCE_FROM_CAMERA := 0.5
 const CANVAS_LAYER_INDEX := -100
 enum MaterialKind { NONE, SPATIAL, CANVAS }
@@ -70,7 +71,7 @@ func _reveal_gradually(meshes: Array[GeometryInstance3D]) -> void:
 		new_in_batch += spatial.size() - before
 		if new_in_batch >= new_materials_per_frame:
 			new_in_batch = 0
-			_set_progress(float(i + 1) / meshes.size())
+			_set_progress(REVEAL_PROGRESS_SHARE * float(i + 1) / meshes.size())
 			await RenderingServer.frame_post_draw
 	await RenderingServer.frame_post_draw
 
@@ -80,23 +81,20 @@ func _warm_up(root: Node) -> void:
 	var spatial_materials: Array[Material] = []
 	var canvas_materials: Array[Material] = []
 	var temp_nodes: Array[Node] = []
-	var camera := get_viewport().get_camera_3d()
 	var quad := QuadMesh.new()
 	var canvas_layer := CanvasLayer.new()
 
 	_collect_materials(root, spatial_materials, canvas_materials)
 
-	quad.size = Vector2.ONE * QUAD_SIZE
-	if camera:
-		for material in spatial_materials:
-			var mesh_instance := MeshInstance3D.new()
-			mesh_instance.mesh = quad
-			mesh_instance.material_override = material
-			mesh_instance.position = Vector3(0.0, 0.0, -DISTANCE_FROM_CAMERA)
-			camera.add_child(mesh_instance)
-			temp_nodes.append(mesh_instance)
-	else:
-		push_warning("ShaderWarmup: no current Camera3D, skipping 3D materials")
+	var rig := Node3D.new()
+	add_child(rig)
+	temp_nodes.append(rig)
+	var follow_camera := func() -> void:
+		var current := get_viewport().get_camera_3d()
+		if current:
+			rig.global_transform = current.global_transform
+	follow_camera.call()
+	RenderingServer.frame_pre_draw.connect(follow_camera)
 
 	canvas_layer.layer = CANVAS_LAYER_INDEX
 	add_child(canvas_layer)
@@ -107,9 +105,23 @@ func _warm_up(root: Node) -> void:
 		rect.material = material
 		canvas_layer.add_child(rect)
 
+	var progress_start := REVEAL_PROGRESS_SHARE if reveal_scene_gradually else 0.0
+	var per_frame := maxi(new_materials_per_frame, 1)
+	quad.size = Vector2.ONE * QUAD_SIZE
+	for i in spatial_materials.size():
+		var mesh_instance := MeshInstance3D.new()
+		mesh_instance.mesh = quad
+		mesh_instance.material_override = spatial_materials[i]
+		mesh_instance.position = Vector3(0.0, 0.0, -DISTANCE_FROM_CAMERA)
+		rig.add_child(mesh_instance)
+		if (i + 1) % per_frame == 0:
+			_set_progress(lerpf(progress_start, 1.0, float(i + 1) / spatial_materials.size()))
+			await RenderingServer.frame_post_draw
+
 	for i in frames_to_render:
 		await RenderingServer.frame_post_draw
 
+	RenderingServer.frame_pre_draw.disconnect(follow_camera)
 	for node in temp_nodes:
 		node.queue_free()
 
@@ -139,10 +151,7 @@ func _add_geometry_materials(geometry: GeometryInstance3D, spatial: Array[Materi
 # Adds the material (and its next_pass chain) to the list matching its kind.
 func _add_material(material: Material, spatial: Array[Material], canvas: Array[Material], seen: Dictionary) -> void:
 	while material:
-		var shader_material := material as ShaderMaterial
-		var key: Variant = material
-		if shader_material:
-			key = shader_material.shader
+		var key: Variant = _shader_key(material)
 		if not seen.has(key):
 			seen[key] = true
 			match _get_kind(material):
@@ -151,6 +160,24 @@ func _add_material(material: Material, spatial: Array[Material], canvas: Array[M
 				MaterialKind.CANVAS:
 					canvas.append(material)
 		material = material.next_pass
+
+func _shader_key(material: Material) -> Variant:
+	var shader_material := material as ShaderMaterial
+	if shader_material:
+		return shader_material.shader
+	if not (material is BaseMaterial3D):
+		return material
+	var parts := PackedStringArray([material.get_class()])
+	for property in material.get_property_list():
+		if not (property.usage & PROPERTY_USAGE_STORAGE):
+			continue
+		var value: Variant = material.get(property.name)
+		match typeof(value):
+			TYPE_BOOL, TYPE_INT:
+				parts.append("%s=%s" % [property.name, value])
+			TYPE_OBJECT:
+				parts.append("%s=%s" % [property.name, value != null])
+	return "|".join(parts)
 
 # Particle, sky and fog materials can't be drawn on a quad or rect, so they are skipped
 func _get_kind(material: Material) -> MaterialKind:
