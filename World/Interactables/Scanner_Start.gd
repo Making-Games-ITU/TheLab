@@ -2,11 +2,14 @@ extends Machine
 
 @export var press_anim : ButtonPressAnimation 
 
+	
 signal scan_pressed
 signal scan_over
 
 func _ready() -> void:
 	super()
+	scan_pressed.connect(GameManager.light_controller.turn_off_all_lights)
+	scan_over.connect(GameManager.light_controller.turn_on_all_lights)
 
 func focus() -> void:
 	_set_outline(true)
