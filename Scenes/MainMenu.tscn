@@ -3,7 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://dbvq82xs7d6jo" path="res://World/Props/Buttons/Env_Button_Open_Close.fbx" id="1_rrcx7"]
 [ext_resource type="Script" uid="uid://dr7kaeiwu4uks" path="res://UI/MainMenu/UI_Main_Menu.gd" id="2_8e205"]
 [ext_resource type="Script" uid="uid://ct1dqcskn76yb" path="res://Resources/Game_Stats.gd" id="2_grj4f"]
-[ext_resource type="Script" uid="uid://cs76saq3yyl3y" path="res://UI/MainMenu/UI_Options_Menu.gd" id="3_fw7q4"]
+[ext_resource type="PackedScene" uid="uid://4cs2qwjrklym" path="res://UI/MainMenu/options_menu.tscn" id="3_optionsmenu"]
 [ext_resource type="PackedScene" uid="uid://d4yvwvd21kok" path="res://Audio/AudioNodes/AudioManager3D.tscn" id="4_7v4os"]
 [ext_resource type="Texture2D" uid="uid://buqo6o37gajno" path="res://UI/MainMenu/UI_MainMenu_Logo.png" id="4_drl2p"]
 [ext_resource type="PackedScene" uid="uid://bhcn0eyj5awrm" path="res://World/Props/Lamps/Ceiling Lamp/env_ceiling_lamp.tscn" id="5_2x1g0"]
@@ -101,20 +101,6 @@ Label/constants/shadow_offset_y = 1
 Label/constants/shadow_outline_size = 1
 Label/styles/focus = SubResource("StyleBoxFlat_jbkk3")
 Label/styles/normal = SubResource("StyleBoxEmpty_q0bdy")
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_50ws8"]
-bg_color = Color(0, 0, 0, 0.5019608)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c3pyi"]
-bg_color = Color(0, 0, 0, 0.5019608)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hatck"]
 bg_color = Color(0, 0, 0, 0.5019608)
@@ -410,18 +396,18 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_pgio4")
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_y41we"]
-viewport_path = NodePath("Centrifuge/Screen_003/SubViewport")
-
 [sub_resource type="ViewportTexture" id="ViewportTexture_drl2p"]
 viewport_path = NodePath("Centrifuge/Screen_003/SubViewport")
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ydj5n"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_ydj5n"]
+viewport_path = NodePath("Centrifuge/Screen_003/SubViewport")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fw7q4"]
 resource_local_to_scene = true
-albedo_texture = SubResource("ViewportTexture_y41we")
+albedo_texture = SubResource("ViewportTexture_drl2p")
 roughness = 0.6
 emission_enabled = true
-emission_texture = SubResource("ViewportTexture_drl2p")
+emission_texture = SubResource("ViewportTexture_ydj5n")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0y053"]
 resource_name = "Keys.001"
@@ -585,26 +571,26 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_a8bb1")
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_fw7q4"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_grj4f"]
 viewport_path = NodePath("Note Viewport")
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_grj4f"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pj4f5"]
 resource_local_to_scene = true
-albedo_texture = SubResource("ViewportTexture_fw7q4")
+albedo_texture = SubResource("ViewportTexture_grj4f")
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_pj4f5"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_k5x2d"]
 viewport_path = NodePath("Note Viewport")
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_k5x2d"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_w3p2m"]
 resource_local_to_scene = true
-albedo_texture = SubResource("ViewportTexture_pj4f5")
+albedo_texture = SubResource("ViewportTexture_k5x2d")
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_w3p2m"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_3qfoj"]
 viewport_path = NodePath("Note Viewport")
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3qfoj"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jbkk3"]
 resource_local_to_scene = true
-albedo_texture = SubResource("ViewportTexture_w3p2m")
+albedo_texture = SubResource("ViewportTexture_3qfoj")
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_oor3o"]
 bg_color = Color(0, 0, 0, 1)
@@ -695,184 +681,10 @@ layout_mode = 2
 theme_override_styles/normal = ExtResource("6_oor3o")
 text = "QUIT"
 
-[node name="OptionsMenu" type="HBoxContainer" parent="MainMenuUIManager/VBoxContainer/HBoxContainer" unique_id=2120692261]
+[node name="OptionsMenu" parent="MainMenuUIManager/VBoxContainer/HBoxContainer" unique_id=2120692261 instance=ExtResource("3_optionsmenu")]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
-size_flags_vertical = 0
-
-[node name="Panel" type="Panel" parent="MainMenuUIManager/VBoxContainer/HBoxContainer/OptionsMenu" unique_id=170811933]
-custom_minimum_size = Vector2(350, 220)
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_50ws8")
-
-[node name="VBoxContainer" type="VBoxContainer" parent="MainMenuUIManager/VBoxContainer/HBoxContainer/OptionsMenu/Panel" unique_id=1233757650]
-layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -152.0
-offset_top = 10.0
-offset_right = 152.0
-offset_bottom = 172.0
-grow_horizontal = 2
-script = ExtResource("3_fw7q4")
-
-[node name="Brightness" type="HBoxContainer" parent="MainMenuUIManager/VBoxContainer/HBoxContainer/OptionsMenu/Panel/VBoxContainer" unique_id=140682302]
-layout_mode = 2
-
-[node name="RichTextLabel" type="RichTextLabel" parent="MainMenuUIManager/VBoxContainer/HBoxContainer/OptionsMenu/Panel/VBoxContainer/Brightness" unique_id=746614093]
-custom_minimum_size = Vector2(20, 25)
-custom_maximum_size = Vector2(100, -1)
-layout_mode = 2
-size_flags_horizontal = 3
-text = "Brightness"
-scroll_active = false
-
-[node name="HSlider" type="HSlider" parent="MainMenuUIManager/VBoxContainer/HBoxContainer/OptionsMenu/Panel/VBoxContainer/Brightness" unique_id=1504040883]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 1
-max_value = 2.0
-step = 0.1
-value = 1.0
-
-[node name="BrightnessValue" type="RichTextLabel" parent="MainMenuUIManager/VBoxContainer/HBoxContainer/OptionsMenu/Panel/VBoxContainer/Brightness" unique_id=1880901652]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(40, 0)
-custom_maximum_size = Vector2(40, -1)
-layout_mode = 2
-size_flags_horizontal = 3
-text = "1.0"
-scroll_active = false
-
-[node name="Volume" type="HBoxContainer" parent="MainMenuUIManager/VBoxContainer/HBoxContainer/OptionsMenu/Panel/VBoxContainer" unique_id=1433178642]
-layout_mode = 2
-
-[node name="RichTextLabel" type="RichTextLabel" parent="MainMenuUIManager/VBoxContainer/HBoxContainer/OptionsMenu/Panel/VBoxContainer/Volume" unique_id=684422029]
-custom_minimum_size = Vector2(0, 20)
-custom_maximum_size = Vector2(100, -1)
-layout_mode = 2
-size_flags_horizontal = 3
-text = "Volume"
-scroll_active = false
-
-[node name="MasterSlider" type="HSlider" parent="MainMenuUIManager/VBoxContainer/HBoxContainer/OptionsMenu/Panel/VBoxContainer/Volume" unique_id=1767043999]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
-max_value = 1.0
-step = 0.01
-value = 0.5
-
-[node name="VolumeValue" type="RichTextLabel" parent="MainMenuUIManager/VBoxContainer/HBoxContainer/OptionsMenu/Panel/VBoxContainer/Volume" unique_id=161401105]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(40, 0)
-custom_maximum_size = Vector2(40, -1)
-layout_mode = 2
-text = "0.50"
-scroll_active = false
-
-[node name="Resolution" type="HBoxContainer" parent="MainMenuUIManager/VBoxContainer/HBoxContainer/OptionsMenu/Panel/VBoxContainer" unique_id=1154339789]
-layout_mode = 2
-
-[node name="RichTextLabel" type="RichTextLabel" parent="MainMenuUIManager/VBoxContainer/HBoxContainer/OptionsMenu/Panel/VBoxContainer/Resolution" unique_id=317922461]
-custom_minimum_size = Vector2(100, 20)
-layout_mode = 2
-text = "Resolution"
-scroll_active = false
-
-[node name="ResolutionOption" type="OptionButton" parent="MainMenuUIManager/VBoxContainer/HBoxContainer/OptionsMenu/Panel/VBoxContainer/Resolution" unique_id=14109718]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(200, 0)
-layout_mode = 2
-
-[node name="Fullscreen" type="HBoxContainer" parent="MainMenuUIManager/VBoxContainer/HBoxContainer/OptionsMenu/Panel/VBoxContainer" unique_id=1051870389]
-layout_mode = 2
-
-[node name="RichTextLabel" type="RichTextLabel" parent="MainMenuUIManager/VBoxContainer/HBoxContainer/OptionsMenu/Panel/VBoxContainer/Fullscreen" unique_id=1998461369]
-custom_minimum_size = Vector2(100, 20)
-layout_mode = 2
-text = "Fullscreen"
-scroll_active = false
-
-[node name="FullscreenCheck" type="CheckButton" parent="MainMenuUIManager/VBoxContainer/HBoxContainer/OptionsMenu/Panel/VBoxContainer/Fullscreen" unique_id=201525401]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 0
-size_flags_vertical = 0
-
-[node name="VSync" type="HBoxContainer" parent="MainMenuUIManager/VBoxContainer/HBoxContainer/OptionsMenu/Panel/VBoxContainer" unique_id=1549664884]
-layout_mode = 2
-
-[node name="RichTextLabel" type="RichTextLabel" parent="MainMenuUIManager/VBoxContainer/HBoxContainer/OptionsMenu/Panel/VBoxContainer/VSync" unique_id=543081223]
-custom_minimum_size = Vector2(100, 20)
-layout_mode = 2
-text = "V-Sync"
-
-[node name="VSyncCheck" type="CheckButton" parent="MainMenuUIManager/VBoxContainer/HBoxContainer/OptionsMenu/Panel/VBoxContainer/VSync" unique_id=376190609]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 0
-
-[node name="FPSLimiter" type="HBoxContainer" parent="MainMenuUIManager/VBoxContainer/HBoxContainer/OptionsMenu/Panel/VBoxContainer" unique_id=765022129]
-layout_mode = 2
-
-[node name="RichTextLabel" type="RichTextLabel" parent="MainMenuUIManager/VBoxContainer/HBoxContainer/OptionsMenu/Panel/VBoxContainer/FPSLimiter" unique_id=1605126451]
-custom_minimum_size = Vector2(100, 20)
-layout_mode = 2
-text = "FPS Limit"
-scroll_active = false
-
-[node name="HSlider" type="HSlider" parent="MainMenuUIManager/VBoxContainer/HBoxContainer/OptionsMenu/Panel/VBoxContainer/FPSLimiter" unique_id=779140879]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 8
-min_value = 30.0
-max_value = 120.0
-step = 30.0
-value = 60.0
-
-[node name="FPSLimitValue" type="RichTextLabel" parent="MainMenuUIManager/VBoxContainer/HBoxContainer/OptionsMenu/Panel/VBoxContainer/FPSLimiter" unique_id=991598294]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(40, 20)
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
-text = "60"
-scroll_active = false
-
-[node name="Sensitivity" type="HBoxContainer" parent="MainMenuUIManager/VBoxContainer/HBoxContainer/OptionsMenu/Panel/VBoxContainer" unique_id=291286300]
-layout_mode = 2
-
-[node name="RichTextLabel" type="RichTextLabel" parent="MainMenuUIManager/VBoxContainer/HBoxContainer/OptionsMenu/Panel/VBoxContainer/Sensitivity" unique_id=488201544]
-custom_minimum_size = Vector2(100, 20)
-layout_mode = 2
-text = "Sensitivity"
-scroll_active = false
-
-[node name="HSlider" type="HSlider" parent="MainMenuUIManager/VBoxContainer/HBoxContainer/OptionsMenu/Panel/VBoxContainer/Sensitivity" unique_id=1863569750]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 8
-min_value = 0.1
-max_value = 1.0
-step = 0.1
-value = 0.5
-
-[node name="SensitivityValue" type="RichTextLabel" parent="MainMenuUIManager/VBoxContainer/HBoxContainer/OptionsMenu/Panel/VBoxContainer/Sensitivity" unique_id=781308155]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(40, 20)
-layout_mode = 2
-text = "0.50"
-scroll_active = false
-
-[node name="Button" type="Button" parent="MainMenuUIManager/VBoxContainer/HBoxContainer/OptionsMenu" unique_id=1296730836]
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 0
-theme_override_styles/normal = SubResource("StyleBoxFlat_c3pyi")
-text = "  X  "
 
 [node name="CreditsContainer" type="HBoxContainer" parent="MainMenuUIManager/VBoxContainer/HBoxContainer" unique_id=905970929]
 unique_name_in_owner = true
@@ -1152,7 +964,7 @@ script = null
 script = null
 
 [node name="Screen_003" parent="Room/Interactables/Prop_Mixer/Centrifuge" parent_id_path=PackedInt32Array(1780799766, 1849590227) index="7" unique_id=2082704567]
-surface_material_override/0 = SubResource("StandardMaterial3D_ydj5n")
+surface_material_override/0 = SubResource("StandardMaterial3D_fw7q4")
 
 [node name="Mixer" type="Node3D" parent="Room/Interactables/Prop_Mixer" unique_id=58249525]
 transform = Transform3D(-0.49771345, 0, 0.047763728, 0, 0.5, 0, -0.047763728, 0, -0.49771345, -0.0017857552, 0.3316248, 0.09975433)
@@ -1367,7 +1179,7 @@ bones/3/rotation = Quaternion(-0.09, -0.04, 0, 1)
 
 [node name="Note" parent="Room/Notes/Note_postnote2/Skeleton3D" index="0" unique_id=2053084288]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.820766e-11, 0.052927095)
-surface_material_override/1 = SubResource("StandardMaterial3D_grj4f")
+surface_material_override/1 = SubResource("StandardMaterial3D_pj4f5")
 
 [node name="Marker3D" parent="Room/Notes/Note_postnote2/Skeleton3D" index="1" unique_id=1478483543]
 transform = Transform3D(0.99945307, -0.020176375, -0.026205225, 0.018402852, -0.31908262, 0.94754815, -0.027479723, -0.947512, -0.31853676, 0.042846773, 0.08923753, 0.022954736)
@@ -1385,7 +1197,7 @@ bones/5/position = Vector3(0, 0.0009948967, 8.609377e-18)
 bones/5/rotation = Quaternion(-0.095, 0, 0, 1)
 
 [node name="Cube_027" parent="Room/Notes/Note_document/Skeleton3D" index="0" unique_id=176868951]
-material_overlay = SubResource("StandardMaterial3D_k5x2d")
+material_overlay = SubResource("StandardMaterial3D_w3p2m")
 
 [node name="Camera Marker" parent="Room/Notes/Note_document/Skeleton3D" index="1" unique_id=819025313]
 transform = Transform3D(0.98384583, 0.17645861, -0.030162623, 0, 0.16848938, 0.98570347, 0.17901795, -0.96978027, 0.16576758, 0.18000019, 0.27199996, 0.069000244)
@@ -1401,7 +1213,7 @@ bones/5/position = Vector3(0, 0.0009948967, 8.609377e-18)
 bones/5/rotation = Quaternion(0.875, 0, 0, 1)
 
 [node name="Cube_027" parent="Room/Notes/Note_document2/Skeleton3D" index="0" unique_id=176868951]
-material_overlay = SubResource("StandardMaterial3D_3qfoj")
+material_overlay = SubResource("StandardMaterial3D_jbkk3")
 
 [node name="Camera Marker" parent="Room/Notes/Note_document2/Skeleton3D" index="1" unique_id=819025313]
 transform = Transform3D(0.9984729, -0.05524332, 0, 0.009307913, 0.16823208, 0.98570347, -0.054453533, -0.9841982, 0.16848938, 0.09720803, 0.1941397, -0.020659897)
@@ -1707,15 +1519,8 @@ show_percentage = false
 [connection signal="pressed" from="MainMenuUIManager/VBoxContainer/HBoxContainer/Buttons/Credits" to="MainMenuUIManager" method="_on_credits_pressed"]
 [connection signal="mouse_entered" from="MainMenuUIManager/VBoxContainer/HBoxContainer/Buttons/Exit" to="MainMenuUIManager" method="_on_button_hover"]
 [connection signal="pressed" from="MainMenuUIManager/VBoxContainer/HBoxContainer/Buttons/Exit" to="MainMenuUIManager" method="_on_exit_pressed"]
-[connection signal="value_changed" from="MainMenuUIManager/VBoxContainer/HBoxContainer/OptionsMenu/Panel/VBoxContainer/Brightness/HSlider" to="MainMenuUIManager/VBoxContainer/HBoxContainer/OptionsMenu/Panel/VBoxContainer" method="_set_brightness"]
-[connection signal="value_changed" from="MainMenuUIManager/VBoxContainer/HBoxContainer/OptionsMenu/Panel/VBoxContainer/Volume/MasterSlider" to="MainMenuUIManager/VBoxContainer/HBoxContainer/OptionsMenu/Panel/VBoxContainer" method="_set_bus_volume"]
-[connection signal="item_selected" from="MainMenuUIManager/VBoxContainer/HBoxContainer/OptionsMenu/Panel/VBoxContainer/Resolution/ResolutionOption" to="MainMenuUIManager/VBoxContainer/HBoxContainer/OptionsMenu/Panel/VBoxContainer" method="_apply_resolution"]
-[connection signal="toggled" from="MainMenuUIManager/VBoxContainer/HBoxContainer/OptionsMenu/Panel/VBoxContainer/Fullscreen/FullscreenCheck" to="MainMenuUIManager/VBoxContainer/HBoxContainer/OptionsMenu/Panel/VBoxContainer" method="_apply_fullscreen"]
-[connection signal="toggled" from="MainMenuUIManager/VBoxContainer/HBoxContainer/OptionsMenu/Panel/VBoxContainer/VSync/VSyncCheck" to="MainMenuUIManager/VBoxContainer/HBoxContainer/OptionsMenu/Panel/VBoxContainer" method="_set_vsync"]
-[connection signal="value_changed" from="MainMenuUIManager/VBoxContainer/HBoxContainer/OptionsMenu/Panel/VBoxContainer/FPSLimiter/HSlider" to="MainMenuUIManager/VBoxContainer/HBoxContainer/OptionsMenu/Panel/VBoxContainer" method="_set_fps_limit"]
-[connection signal="value_changed" from="MainMenuUIManager/VBoxContainer/HBoxContainer/OptionsMenu/Panel/VBoxContainer/Sensitivity/HSlider" to="MainMenuUIManager/VBoxContainer/HBoxContainer/OptionsMenu/Panel/VBoxContainer" method="_set_sensitivity"]
-[connection signal="mouse_entered" from="MainMenuUIManager/VBoxContainer/HBoxContainer/OptionsMenu/Button" to="MainMenuUIManager" method="_on_button_hover"]
-[connection signal="pressed" from="MainMenuUIManager/VBoxContainer/HBoxContainer/OptionsMenu/Button" to="MainMenuUIManager" method="_on_options_pressed"]
+[connection signal="button_hovered" from="MainMenuUIManager/VBoxContainer/HBoxContainer/OptionsMenu" to="MainMenuUIManager" method="_on_button_hover"]
+[connection signal="close_requested" from="MainMenuUIManager/VBoxContainer/HBoxContainer/OptionsMenu" to="MainMenuUIManager" method="_on_options_pressed"]
 [connection signal="mouse_entered" from="MainMenuUIManager/VBoxContainer/HBoxContainer/CreditsContainer/Button" to="MainMenuUIManager" method="_on_button_hover"]
 [connection signal="pressed" from="MainMenuUIManager/VBoxContainer/HBoxContainer/CreditsContainer/Button" to="MainMenuUIManager" method="_on_credits_pressed"]
 

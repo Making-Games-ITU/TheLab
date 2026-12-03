@@ -198,6 +198,7 @@
 [ext_resource type="ArrayMesh" uid="uid://ck5flo27vl3bn" path="res://Entities/NPCs/Female Body/female_body_exploded.tres" id="180_fe81d"]
 [ext_resource type="Shader" uid="uid://bki3a563g3fk8" path="res://Shaders/BlendMaterial.gdshader" id="181_d5ifo"]
 [ext_resource type="ArrayMesh" uid="uid://b8hplps66u8is" path="res://Entities/NPCs/Male Body/male_body_exploded.tres" id="181_ra3sv"]
+[ext_resource type="PackedScene" path="res://UI/PauseMenu/pause_menu.tscn" id="900_pausemenu"]
 
 [sub_resource type="Environment" id="Environment_na5xc"]
 background_energy_multiplier = 0.0
@@ -10913,7 +10914,8 @@ fmod_parameters/ProgressionLevel/variant_type = 2
 unique_name_in_owner = true
 environment = SubResource("Environment_na5xc")
 
-[node name="Player" type="CharacterBody3D" parent="." unique_id=1250894719 node_paths=PackedStringArray("ray", "flashlight", "steps", "on_off_sound", "flashlight_on_icon", "flashlight_off_icon") groups=["player"]]
+[node name="Player" type="CharacterBody3D" parent="." unique_id=1250894719 node_paths=PackedStringArray("ray", "flashlight", "steps", "on_off_sound", "flashlight_on_icon", "flashlight_off_icon", "pause_menu") groups=["player"]]
+pause_menu = NodePath("../PauseMenu")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0548801, 0.03270018, -0.109155595)
 script = ExtResource("7_n07s0")
 ray = NodePath("Head/Camera3D/RayCast3D")
@@ -17696,6 +17698,8 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 18.8
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 16.88519, 1.090312, 7.9902234)
 
 [node name="Entities" type="Node3D" parent="Room" unique_id=950348517]
+
+[node name="PauseMenu" parent="." instance=ExtResource("900_pausemenu")]
 
 [connection signal="pressed" from="Player/HUD/GameOverScreen/Button" to="GameManager" method="_on_button_pressed"]
 

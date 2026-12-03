@@ -1,0 +1,91 @@
+[gd_scene format=3 uid="uid://ctqtim7akf1ek"]
+
+[ext_resource type="Script" uid="uid://b131eq7bkw1fp" path="res://UI/PauseMenu/pause_menu.gd" id="1_pause"]
+[ext_resource type="StyleBox" uid="uid://d2jrbn2hgp4ra" path="res://UI/MainMenu/UI_mainmenu_button_style.tres" id="2_button"]
+[ext_resource type="PackedScene" uid="uid://4cs2qwjrklym" path="res://UI/MainMenu/options_menu.tscn" id="3_options"]
+
+[node name="PauseMenu" type="CanvasLayer" unique_id=1737473540]
+process_mode = 3
+layer = 20
+script = ExtResource("1_pause")
+
+[node name="PauseMenuUI" type="Control" parent="." unique_id=79395823]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dim" type="ColorRect" parent="PauseMenuUI" unique_id=1984327782]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PauseMenuUI" unique_id=2070846567]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 50.0
+offset_top = 50.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 30
+
+[node name="Title" type="Label" parent="PauseMenuUI/VBoxContainer" unique_id=658272468]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "P A U S E D"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PauseMenuUI/VBoxContainer" unique_id=1694348142]
+custom_minimum_size = Vector2(0, 300)
+layout_mode = 2
+theme_override_constants/separation = 50
+
+[node name="Buttons" type="VBoxContainer" parent="PauseMenuUI/VBoxContainer/HBoxContainer" unique_id=1536111969]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+size_flags_vertical = 0
+
+[node name="Resume" type="Button" parent="PauseMenuUI/VBoxContainer/HBoxContainer/Buttons" unique_id=299763882]
+layout_mode = 2
+theme_override_styles/normal = ExtResource("2_button")
+text = "RESUME"
+
+[node name="Options" type="Button" parent="PauseMenuUI/VBoxContainer/HBoxContainer/Buttons" unique_id=699496331]
+layout_mode = 2
+theme_override_styles/normal = ExtResource("2_button")
+text = "OPTIONS"
+
+[node name="Quit" type="Button" parent="PauseMenuUI/VBoxContainer/HBoxContainer/Buttons" unique_id=262503787]
+layout_mode = 2
+theme_override_styles/normal = ExtResource("2_button")
+text = "QUIT"
+
+[node name="OptionsMenu" parent="PauseMenuUI/VBoxContainer/HBoxContainer" unique_id=1407979101 instance=ExtResource("3_options")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="HoverSound" type="FmodEventEmitter3D" parent="." unique_id=1861296421]
+event_name = "event:/Button"
+event_guid = "{8ca4aa05-f608-4df3-985e-2d8aaf712449}"
+
+[node name="ClickSound" type="FmodEventEmitter3D" parent="." unique_id=136848945]
+event_name = "event:/Button"
+event_guid = "{8ca4aa05-f608-4df3-985e-2d8aaf712449}"
+
+[connection signal="mouse_entered" from="PauseMenuUI/VBoxContainer/HBoxContainer/Buttons/Resume" to="." method="_on_button_hover"]
+[connection signal="pressed" from="PauseMenuUI/VBoxContainer/HBoxContainer/Buttons/Resume" to="." method="_on_resume_pressed"]
+[connection signal="mouse_entered" from="PauseMenuUI/VBoxContainer/HBoxContainer/Buttons/Options" to="." method="_on_button_hover"]
+[connection signal="pressed" from="PauseMenuUI/VBoxContainer/HBoxContainer/Buttons/Options" to="." method="_on_options_pressed"]
+[connection signal="mouse_entered" from="PauseMenuUI/VBoxContainer/HBoxContainer/Buttons/Quit" to="." method="_on_button_hover"]
+[connection signal="pressed" from="PauseMenuUI/VBoxContainer/HBoxContainer/Buttons/Quit" to="." method="_on_quit_pressed"]
+[connection signal="button_hovered" from="PauseMenuUI/VBoxContainer/HBoxContainer/OptionsMenu" to="." method="_on_button_hover"]
+[connection signal="close_requested" from="PauseMenuUI/VBoxContainer/HBoxContainer/OptionsMenu" to="." method="_on_options_pressed"]

@@ -1,15 +1,17 @@
 extends Control
 
+signal close_requested
+signal button_hovered
+
 @onready var _master_slider: HSlider = %MasterSlider
 # @onready var _music_slider: HSlider = %MusicSlider
 # @onready var _sfx_slider: HSlider = %SFXSlider
 @onready var _resolution_option: OptionButton = %ResolutionOption
 @onready var _fullscreen_check: CheckButton = %FullscreenCheck
 @onready var _vsync_check: CheckButton = %VSyncCheck
-@onready var _brightness_slider: HSlider = $Brightness/HSlider
-@onready var _fps_slider: HSlider = $FPSLimiter/HSlider
-@onready var _sensitivity_slider: HSlider = $Sensitivity/HSlider
-@onready var _world_environment: WorldEnvironment = %WorldEnvironment
+@onready var _brightness_slider: HSlider = $Panel/VBoxContainer/Brightness/HSlider
+@onready var _fps_slider: HSlider = $Panel/VBoxContainer/FPSLimiter/HSlider
+@onready var _sensitivity_slider: HSlider = $Panel/VBoxContainer/Sensitivity/HSlider
 
 const SETTINGS_PATH := "user://settings.cfg"
 const RESOLUTIONS: Array[Vector2i] = [
@@ -32,12 +34,22 @@ func _set_bus_volume(value: float) -> void:
 
 func _set_brightness(value: float) -> void:
 	GameStats.game_brightness = value
-	_world_environment.environment.adjustment_brightness = value
+	var world_environment := _find_world_environment()
+	if world_environment:
+		world_environment.environment.adjustment_brightness = value
 	%BrightnessValue.text = str(value)
+
+# This panel is used inside other scenes (main menu, pause menu in the game), so it looks up the
+# %WorldEnvironment of the top-level scene it ended up in
+func _find_world_environment() -> WorldEnvironment:
+	var scene_root: Node = self
+	while scene_root.owner:
+		scene_root = scene_root.owner
+	return scene_root.get_node_or_null("%WorldEnvironment") as WorldEnvironment
 
 func _apply_resolution(index: int) -> void:
 	var window := get_window()
-	if window.mode != Window.MODE_WINDOWED:
+	if window.mode != Window.MODE_WINDOWED or window.size == RESOLUTIONS[index]:
 		return
 	window.size = RESOLUTIONS[index]
 	window.move_to_center()
@@ -63,6 +75,12 @@ func _set_fps_limit(value: float) -> void:
 func _set_sensitivity(value: float) -> void:
 	GameStats.mouse_sensitivity = value
 	%SensitivityValue.text = "%.2f" % value
+
+func _on_close_button_pressed() -> void:
+	close_requested.emit()
+
+func _on_close_button_hovered() -> void:
+	button_hovered.emit()
 
 func _save_settings() -> void:
 	_config.set_value("audio", "master", _master_slider.value)
