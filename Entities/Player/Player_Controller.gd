@@ -18,6 +18,7 @@ extends CharacterBody3D
 @export_group("UI")
 @export var flashlight_on_icon: TextureRect
 @export var flashlight_off_icon: TextureRect
+@export var pause_menu: PauseMenu
 
 var current_interactable: Interactable
 var is_steps_playing: bool = false
@@ -111,11 +112,12 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 
 	if event is InputEventMouseMotion and _can_look():
-		head.rotate_y(-event.relative.x * look_sensitivity)
-		camera.rotate_x(-event.relative.y * look_sensitivity)
+		var look_speed := look_sensitivity * GameStats.mouse_sensitivity / GameStats.DEFAULT_MOUSE_SENSITIVITY
+		head.rotate_y(-event.relative.x * look_speed)
+		camera.rotate_x(-event.relative.y * look_speed)
 		camera.rotation.x = clamp(camera.rotation.x, deg_to_rad(-80), deg_to_rad(80))
 	
-	if Input.is_action_just_pressed("escape"):
+	if event.is_action_pressed("escape"):
 		if PlayerStats.is_analyzing:
 			%Micrograph.visible = false
 			%ExitFullscreenImage.visible = false
@@ -126,6 +128,9 @@ func _unhandled_input(event: InputEvent) -> void:
 			get_viewport().set_input_as_handled() # What is this for again?
 		elif PlayerStats.is_reading:
 			PlayerStats.current_note._stop_reading()
+		elif pause_menu:
+			pause_menu.open()
+			get_viewport().set_input_as_handled()
 		else:
 			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	

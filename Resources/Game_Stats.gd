@@ -43,3 +43,5 @@ var has_scanned: bool = false
 
 # Game settings (used this to ensure that it transfers over for now, may be unnecessary)
 var game_brightness: float = 1.0
+const DEFAULT_MOUSE_SENSITIVITY: float = 0.5
+var mouse_sensitivity: float = DEFAULT_MOUSE_SENSITIVITY

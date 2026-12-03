@@ -3,17 +3,20 @@
 [ext_resource type="PackedScene" uid="uid://dbvq82xs7d6jo" path="res://World/Props/Buttons/Env_Button_Open_Close.fbx" id="1_rrcx7"]
 [ext_resource type="Script" uid="uid://dr7kaeiwu4uks" path="res://UI/MainMenu/UI_Main_Menu.gd" id="2_8e205"]
 [ext_resource type="Script" uid="uid://ct1dqcskn76yb" path="res://Resources/Game_Stats.gd" id="2_grj4f"]
-[ext_resource type="Script" uid="uid://cs76saq3yyl3y" path="res://UI/MainMenu/UI_Options_Menu.gd" id="3_fw7q4"]
+[ext_resource type="PackedScene" uid="uid://4cs2qwjrklym" path="res://UI/MainMenu/options_menu.tscn" id="3_optionsmenu"]
 [ext_resource type="PackedScene" uid="uid://d4yvwvd21kok" path="res://Audio/AudioNodes/AudioManager3D.tscn" id="4_7v4os"]
+[ext_resource type="Texture2D" uid="uid://buqo6o37gajno" path="res://UI/MainMenu/UI_MainMenu_Logo.png" id="4_drl2p"]
 [ext_resource type="PackedScene" uid="uid://bhcn0eyj5awrm" path="res://World/Props/Lamps/Ceiling Lamp/env_ceiling_lamp.tscn" id="5_2x1g0"]
-[ext_resource type="Texture2D" uid="uid://bf6igd6aghf4m" path="res://UI/MainMenu/UI_Game_Logo.png" id="5_jhlh1"]
 [ext_resource type="PackedScene" uid="uid://6g8r3exfe4vm" path="res://World/Props/Bin/Prop_Trashcan.tscn" id="5_ydj5n"]
+[ext_resource type="Texture2D" uid="uid://bd5isd7v832fw" path="res://UI/MainMenu/UI_Godot_logo.png" id="6_h64ul"]
 [ext_resource type="StyleBox" uid="uid://d2jrbn2hgp4ra" path="res://UI/MainMenu/UI_mainmenu_button_style.tres" id="6_oor3o"]
 [ext_resource type="PackedScene" uid="uid://bp60ytwrm06wj" path="res://World/Props/Lamps/Ceiling Lamp/env_ceiling_red_lamp.tscn" id="6_riqfo"]
+[ext_resource type="Texture2D" uid="uid://bswvijsry1imm" path="res://UI/MainMenu/UI_FMOD_logo.png" id="7_h64ul"]
 [ext_resource type="PackedScene" uid="uid://l6wljvsc2bg1" path="res://World/Props/Machines/Surgery Machine/env_machine_surgical.tscn" id="7_yxkem"]
 [ext_resource type="PackedScene" uid="uid://n10ynemp2f4b" path="res://World/Environments/Room/env_room.tscn" id="8_7v4os"]
 [ext_resource type="Texture2D" uid="uid://bx548vio7lxoi" path="res://World/Props/Chairs/Chair_Texture.png" id="8_grj4f"]
 [ext_resource type="PackedScene" uid="uid://yomyius6rgy8" path="res://World/Props/Chairs/env_stool.tscn" id="8_o66vf"]
+[ext_resource type="Texture2D" uid="uid://f4brg7slmt55" path="res://UI/MainMenu/UI_Group_logo.png" id="8_y41we"]
 [ext_resource type="PackedScene" uid="uid://dp6ay0uxk6bw7" path="res://World/Props/Xray/Curtains/prop_curtains.tscn" id="9_fipmv"]
 [ext_resource type="PackedScene" uid="uid://1h75cfa5b4jp" path="res://World/Props/Tables/env_table.tscn" id="9_pjscj"]
 [ext_resource type="PackedScene" uid="uid://dd4lliduo7nou" path="res://World/Props/Electricals/Power Supply/env_power_supply.tscn" id="10_m7n2d"]
@@ -63,9 +66,55 @@ fog_density = 0.001
 adjustment_enabled = true
 adjustment_contrast = 0.975
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jbkk3"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 1, 1, 0.75)
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_q0bdy"]
+
 [sub_resource type="Theme" id="Theme_hatck"]
 default_font_size = 72
-Label/fonts/font = null
+Label/colors/font_color = Color(1, 1, 1, 1)
+Label/colors/font_outline_color = Color(0, 0, 0, 1)
+Label/colors/font_shadow_color = Color(0, 0, 0, 0)
+Label/constants/line_spacing = 3
+Label/constants/outline_size = 0
+Label/constants/shadow_offset_x = 1
+Label/constants/shadow_offset_y = 1
+Label/constants/shadow_outline_size = 1
+Label/styles/focus = SubResource("StyleBoxFlat_jbkk3")
+Label/styles/normal = SubResource("StyleBoxEmpty_q0bdy")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hatck"]
+bg_color = Color(0, 0, 0, 0.5019608)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kablx"]
+bg_color = Color(0, 0, 0, 0.5019608)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_bhlco"]
 render_priority = 0
@@ -347,18 +396,18 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_pgio4")
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_oor3o"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_drl2p"]
 viewport_path = NodePath("Centrifuge/Screen_003/SubViewport")
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_h64ul"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_ydj5n"]
 viewport_path = NodePath("Centrifuge/Screen_003/SubViewport")
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_y41we"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fw7q4"]
 resource_local_to_scene = true
-albedo_texture = SubResource("ViewportTexture_oor3o")
+albedo_texture = SubResource("ViewportTexture_drl2p")
 roughness = 0.6
 emission_enabled = true
-emission_texture = SubResource("ViewportTexture_h64ul")
+emission_texture = SubResource("ViewportTexture_ydj5n")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0y053"]
 resource_name = "Keys.001"
@@ -522,26 +571,26 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_a8bb1")
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_drl2p"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_grj4f"]
 viewport_path = NodePath("Note Viewport")
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ydj5n"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pj4f5"]
 resource_local_to_scene = true
-albedo_texture = SubResource("ViewportTexture_drl2p")
+albedo_texture = SubResource("ViewportTexture_grj4f")
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_fw7q4"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_k5x2d"]
 viewport_path = NodePath("Note Viewport")
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_grj4f"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_w3p2m"]
 resource_local_to_scene = true
-albedo_texture = SubResource("ViewportTexture_fw7q4")
+albedo_texture = SubResource("ViewportTexture_k5x2d")
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_pj4f5"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_3qfoj"]
 viewport_path = NodePath("Note Viewport")
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_k5x2d"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jbkk3"]
 resource_local_to_scene = true
-albedo_texture = SubResource("ViewportTexture_pj4f5")
+albedo_texture = SubResource("ViewportTexture_3qfoj")
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_oor3o"]
 bg_color = Color(0, 0, 0, 1)
@@ -576,195 +625,145 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 script = ExtResource("2_8e205")
 
-[node name="RichTextLabel" type="RichTextLabel" parent="MainMenuUIManager" unique_id=250621021]
-layout_mode = 0
-offset_left = 50.0
-offset_top = 50.0
-offset_right = 384.0
-offset_bottom = 248.0
-theme = SubResource("Theme_hatck")
-text = "NULL
-STRAIN"
-
-[node name="OptionsMenu" type="Control" parent="MainMenuUIManager" unique_id=815750629]
-visible = false
+[node name="VBoxContainer" type="VBoxContainer" parent="MainMenuUIManager" unique_id=857940216]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 342.0
-offset_top = 14.0
-offset_right = 1.0
-offset_bottom = 14.0
-grow_horizontal = 2
-grow_vertical = 2
-script = ExtResource("3_fw7q4")
-
-[node name="Button" type="Button" parent="MainMenuUIManager/OptionsMenu" unique_id=1296730836]
-layout_mode = 1
-anchors_preset = 14
-anchor_top = 0.5
-anchor_right = 1.0
-anchor_bottom = 0.5
-offset_left = 649.0
-offset_top = -207.0
-offset_right = -466.0
-offset_bottom = -176.0
-grow_horizontal = 2
-grow_vertical = 2
-text = "X"
-
-[node name="VBoxContainer" type="VBoxContainer" parent="MainMenuUIManager/OptionsMenu" unique_id=1233757650]
-layout_mode = 1
-anchors_preset = 14
-anchor_top = 0.5
-anchor_right = 1.0
-anchor_bottom = 0.5
-offset_left = 300.0
-offset_top = -207.0
-offset_right = -524.0
-offset_bottom = -66.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="Brightness" type="HBoxContainer" parent="MainMenuUIManager/OptionsMenu/VBoxContainer" unique_id=140682302]
-layout_mode = 2
-
-[node name="RichTextLabel" type="RichTextLabel" parent="MainMenuUIManager/OptionsMenu/VBoxContainer/Brightness" unique_id=746614093]
-custom_minimum_size = Vector2(20, 20)
-custom_maximum_size = Vector2(100, -1)
-layout_mode = 2
-size_flags_horizontal = 3
-text = "Brightness"
-scroll_active = false
-
-[node name="HSlider" type="HSlider" parent="MainMenuUIManager/OptionsMenu/VBoxContainer/Brightness" unique_id=1504040883]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 1
-max_value = 2.0
-step = 0.1
-value = 1.0
-
-[node name="BrightnessValue" type="RichTextLabel" parent="MainMenuUIManager/OptionsMenu/VBoxContainer/Brightness" unique_id=1880901652]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(40, 0)
-custom_maximum_size = Vector2(40, -1)
-layout_mode = 2
-size_flags_horizontal = 3
-text = "1.0"
-scroll_active = false
-
-[node name="Volume" type="HBoxContainer" parent="MainMenuUIManager/OptionsMenu/VBoxContainer" unique_id=1433178642]
-layout_mode = 2
-
-[node name="RichTextLabel" type="RichTextLabel" parent="MainMenuUIManager/OptionsMenu/VBoxContainer/Volume" unique_id=684422029]
-custom_minimum_size = Vector2(0, 20)
-custom_maximum_size = Vector2(100, -1)
-layout_mode = 2
-size_flags_horizontal = 3
-text = "Volume"
-scroll_active = false
-
-[node name="MasterSlider" type="HSlider" parent="MainMenuUIManager/OptionsMenu/VBoxContainer/Volume" unique_id=1767043999]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
-max_value = 1.0
-step = 0.01
-value = 0.5
-
-[node name="VolumeValue" type="RichTextLabel" parent="MainMenuUIManager/OptionsMenu/VBoxContainer/Volume" unique_id=161401105]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(40, 0)
-custom_maximum_size = Vector2(40, -1)
-layout_mode = 2
-text = "0.50"
-scroll_active = false
-
-[node name="Resolution" type="HBoxContainer" parent="MainMenuUIManager/OptionsMenu/VBoxContainer" unique_id=1154339789]
-layout_mode = 2
-
-[node name="RichTextLabel" type="RichTextLabel" parent="MainMenuUIManager/OptionsMenu/VBoxContainer/Resolution" unique_id=317922461]
-custom_minimum_size = Vector2(100, 20)
-layout_mode = 2
-size_flags_horizontal = 3
-text = "Resolution"
-scroll_active = false
-
-[node name="ResolutionOption" type="OptionButton" parent="MainMenuUIManager/OptionsMenu/VBoxContainer/Resolution" unique_id=14109718]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(200, 0)
-layout_mode = 2
-
-[node name="FullscreenCheck" type="CheckButton" parent="MainMenuUIManager/OptionsMenu/VBoxContainer" unique_id=201525401]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 0
-text = "Fullscreen"
-
-[node name="VSyncCheck" type="CheckButton" parent="MainMenuUIManager/OptionsMenu/VBoxContainer" unique_id=376190609]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 0
-text = "V-Sync"
-
-[node name="FPSLimiter" type="HBoxContainer" parent="MainMenuUIManager/OptionsMenu/VBoxContainer" unique_id=765022129]
-layout_mode = 2
-
-[node name="RichTextLabel" type="RichTextLabel" parent="MainMenuUIManager/OptionsMenu/VBoxContainer/FPSLimiter" unique_id=1605126451]
-custom_minimum_size = Vector2(100, 20)
-layout_mode = 2
-text = "FPS Limit"
-scroll_active = false
-
-[node name="HSlider" type="HSlider" parent="MainMenuUIManager/OptionsMenu/VBoxContainer/FPSLimiter" unique_id=779140879]
-layout_mode = 2
-size_flags_horizontal = 3
-min_value = 30.0
-max_value = 120.0
-step = 30.0
-value = 60.0
-
-[node name="FPSLimitValue" type="RichTextLabel" parent="MainMenuUIManager/OptionsMenu/VBoxContainer/FPSLimiter" unique_id=991598294]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(40, 20)
-layout_mode = 2
-text = "60"
-scroll_active = false
-
-[node name="TextureRect" type="TextureRect" parent="MainMenuUIManager" unique_id=2043492281]
-visible = false
-layout_mode = 0
 offset_left = 50.0
-offset_top = 100.0
-offset_right = 342.0
-offset_bottom = 257.0
-texture = ExtResource("5_jhlh1")
-expand_mode = 1
+offset_top = 50.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="MainMenuUIManager/VBoxContainer" unique_id=144586380]
+custom_maximum_size = Vector2(-1, 200)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -30)
+texture = ExtResource("4_drl2p")
 stretch_mode = 4
 
-[node name="Buttons" type="VBoxContainer" parent="MainMenuUIManager" unique_id=1466798384]
-layout_mode = 0
-offset_left = 50.0
-offset_top = 300.0
-offset_right = 216.0
-offset_bottom = 401.0
+[node name="Title" type="RichTextLabel" parent="MainMenuUIManager/VBoxContainer" unique_id=250621021]
+visible = false
+custom_minimum_size = Vector2(500, 250)
+layout_mode = 2
+theme = SubResource("Theme_hatck")
+text = "NULL
+STRAIN"
 
-[node name="StartGame" type="Button" parent="MainMenuUIManager/Buttons" unique_id=322344073]
+[node name="HBoxContainer" type="HBoxContainer" parent="MainMenuUIManager/VBoxContainer" unique_id=1209456598]
+custom_minimum_size = Vector2(0, 300)
+layout_mode = 2
+theme_override_constants/separation = 50
+
+[node name="Buttons" type="VBoxContainer" parent="MainMenuUIManager/VBoxContainer/HBoxContainer" unique_id=1466798384]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+size_flags_vertical = 0
+
+[node name="StartGame" type="Button" parent="MainMenuUIManager/VBoxContainer/HBoxContainer/Buttons" unique_id=322344073]
 layout_mode = 2
 theme_override_styles/normal = ExtResource("6_oor3o")
 text = "START"
 
-[node name="Options" type="Button" parent="MainMenuUIManager/Buttons" unique_id=648150090]
+[node name="Options" type="Button" parent="MainMenuUIManager/VBoxContainer/HBoxContainer/Buttons" unique_id=648150090]
 layout_mode = 2
 theme_override_styles/normal = ExtResource("6_oor3o")
 text = "OPTIONS"
 
-[node name="Exit" type="Button" parent="MainMenuUIManager/Buttons" unique_id=1020552321]
+[node name="Credits" type="Button" parent="MainMenuUIManager/VBoxContainer/HBoxContainer/Buttons" unique_id=226698878]
+layout_mode = 2
+theme_override_styles/normal = ExtResource("6_oor3o")
+text = "CREDITS"
+
+[node name="Exit" type="Button" parent="MainMenuUIManager/VBoxContainer/HBoxContainer/Buttons" unique_id=1020552321]
 layout_mode = 2
 theme_override_styles/normal = ExtResource("6_oor3o")
 text = "QUIT"
+
+[node name="OptionsMenu" parent="MainMenuUIManager/VBoxContainer/HBoxContainer" unique_id=2120692261 instance=ExtResource("3_optionsmenu")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="CreditsContainer" type="HBoxContainer" parent="MainMenuUIManager/VBoxContainer/HBoxContainer" unique_id=905970929]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_vertical = 0
+
+[node name="Panel" type="Panel" parent="MainMenuUIManager/VBoxContainer/HBoxContainer/CreditsContainer" unique_id=2079179631]
+custom_minimum_size = Vector2(420, 220)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hatck")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="MainMenuUIManager/VBoxContainer/HBoxContainer/CreditsContainer/Panel" unique_id=237685301]
+custom_minimum_size = Vector2(400, 200)
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -100.0
+offset_top = 10.0
+offset_right = 100.0
+offset_bottom = 210.0
+grow_horizontal = 2
+text = "Producer: Lorenzo Fazio
+Designer (Experience): Oleg Sechovcov
+Designer (Systems): Alejandro Arévalo Arenas
+Tech Lead: Gabriel Cristian Circiu
+Programmer: Patrick Shen
+
+External assets used:
+PSX Shader"
+
+[node name="Button" type="Button" parent="MainMenuUIManager/VBoxContainer/HBoxContainer/CreditsContainer" unique_id=1348180362]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_kablx")
+text = "  X  "
+
+[node name="LicensesContainer" type="HBoxContainer" parent="MainMenuUIManager/VBoxContainer" unique_id=1181740776]
+custom_maximum_size = Vector2(1000, 200)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 10
+offset_transform_enabled = true
+offset_transform_position = Vector2(-20, 0)
+theme_override_constants/separation = 20
+
+[node name="TextureRect3" type="TextureRect" parent="MainMenuUIManager/VBoxContainer/LicensesContainer" unique_id=1303001450]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 20)
+texture = ExtResource("8_y41we")
+expand_mode = 4
+stretch_mode = 4
+
+[node name="TextureRect2" type="TextureRect" parent="MainMenuUIManager/VBoxContainer/LicensesContainer" unique_id=492656541]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+texture = ExtResource("7_h64ul")
+expand_mode = 4
+stretch_mode = 4
+
+[node name="TextureRect" type="TextureRect" parent="MainMenuUIManager/VBoxContainer/LicensesContainer" unique_id=1285310225]
+custom_minimum_size = Vector2(75, 75)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 15)
+texture = ExtResource("6_h64ul")
+expand_mode = 4
+stretch_mode = 4
 
 [node name="HoverSound" type="FmodEventEmitter3D" parent="MainMenuUIManager" unique_id=849949038]
 event_name = "event:/Button"
@@ -965,7 +964,7 @@ script = null
 script = null
 
 [node name="Screen_003" parent="Room/Interactables/Prop_Mixer/Centrifuge" parent_id_path=PackedInt32Array(1780799766, 1849590227) index="7" unique_id=2082704567]
-surface_material_override/0 = SubResource("StandardMaterial3D_y41we")
+surface_material_override/0 = SubResource("StandardMaterial3D_fw7q4")
 
 [node name="Mixer" type="Node3D" parent="Room/Interactables/Prop_Mixer" unique_id=58249525]
 transform = Transform3D(-0.49771345, 0, 0.047763728, 0, 0.5, 0, -0.047763728, 0, -0.49771345, -0.0017857552, 0.3316248, 0.09975433)
@@ -1180,7 +1179,7 @@ bones/3/rotation = Quaternion(-0.09, -0.04, 0, 1)
 
 [node name="Note" parent="Room/Notes/Note_postnote2/Skeleton3D" index="0" unique_id=2053084288]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.820766e-11, 0.052927095)
-surface_material_override/1 = SubResource("StandardMaterial3D_ydj5n")
+surface_material_override/1 = SubResource("StandardMaterial3D_pj4f5")
 
 [node name="Marker3D" parent="Room/Notes/Note_postnote2/Skeleton3D" index="1" unique_id=1478483543]
 transform = Transform3D(0.99945307, -0.020176375, -0.026205225, 0.018402852, -0.31908262, 0.94754815, -0.027479723, -0.947512, -0.31853676, 0.042846773, 0.08923753, 0.022954736)
@@ -1198,7 +1197,7 @@ bones/5/position = Vector3(0, 0.0009948967, 8.609377e-18)
 bones/5/rotation = Quaternion(-0.095, 0, 0, 1)
 
 [node name="Cube_027" parent="Room/Notes/Note_document/Skeleton3D" index="0" unique_id=176868951]
-material_overlay = SubResource("StandardMaterial3D_grj4f")
+material_overlay = SubResource("StandardMaterial3D_w3p2m")
 
 [node name="Camera Marker" parent="Room/Notes/Note_document/Skeleton3D" index="1" unique_id=819025313]
 transform = Transform3D(0.98384583, 0.17645861, -0.030162623, 0, 0.16848938, 0.98570347, 0.17901795, -0.96978027, 0.16576758, 0.18000019, 0.27199996, 0.069000244)
@@ -1214,7 +1213,7 @@ bones/5/position = Vector3(0, 0.0009948967, 8.609377e-18)
 bones/5/rotation = Quaternion(0.875, 0, 0, 1)
 
 [node name="Cube_027" parent="Room/Notes/Note_document2/Skeleton3D" index="0" unique_id=176868951]
-material_overlay = SubResource("StandardMaterial3D_k5x2d")
+material_overlay = SubResource("StandardMaterial3D_jbkk3")
 
 [node name="Camera Marker" parent="Room/Notes/Note_document2/Skeleton3D" index="1" unique_id=819025313]
 transform = Transform3D(0.9984729, -0.05524332, 0, 0.009307913, 0.16823208, 0.98570347, -0.054453533, -0.9841982, 0.16848938, 0.09720803, 0.1941397, -0.020659897)
@@ -1512,20 +1511,18 @@ theme_override_styles/background = SubResource("StyleBoxFlat_oor3o")
 theme_override_styles/fill = SubResource("StyleBoxFlat_h64ul")
 show_percentage = false
 
-[connection signal="mouse_entered" from="MainMenuUIManager/OptionsMenu/Button" to="MainMenuUIManager" method="_on_button_hover"]
-[connection signal="pressed" from="MainMenuUIManager/OptionsMenu/Button" to="MainMenuUIManager" method="_on_options_pressed"]
-[connection signal="value_changed" from="MainMenuUIManager/OptionsMenu/VBoxContainer/Brightness/HSlider" to="MainMenuUIManager/OptionsMenu" method="_set_brightness"]
-[connection signal="value_changed" from="MainMenuUIManager/OptionsMenu/VBoxContainer/Volume/MasterSlider" to="MainMenuUIManager/OptionsMenu" method="_set_bus_volume"]
-[connection signal="item_selected" from="MainMenuUIManager/OptionsMenu/VBoxContainer/Resolution/ResolutionOption" to="MainMenuUIManager/OptionsMenu" method="_apply_resolution"]
-[connection signal="toggled" from="MainMenuUIManager/OptionsMenu/VBoxContainer/FullscreenCheck" to="MainMenuUIManager/OptionsMenu" method="_apply_fullscreen"]
-[connection signal="toggled" from="MainMenuUIManager/OptionsMenu/VBoxContainer/VSyncCheck" to="MainMenuUIManager/OptionsMenu" method="_set_vsync"]
-[connection signal="value_changed" from="MainMenuUIManager/OptionsMenu/VBoxContainer/FPSLimiter/HSlider" to="MainMenuUIManager/OptionsMenu" method="_set_fps_limit"]
-[connection signal="mouse_entered" from="MainMenuUIManager/Buttons/StartGame" to="MainMenuUIManager" method="_on_button_hover"]
-[connection signal="pressed" from="MainMenuUIManager/Buttons/StartGame" to="MainMenuUIManager" method="_on_start_game_pressed"]
-[connection signal="mouse_entered" from="MainMenuUIManager/Buttons/Options" to="MainMenuUIManager" method="_on_button_hover"]
-[connection signal="pressed" from="MainMenuUIManager/Buttons/Options" to="MainMenuUIManager" method="_on_options_pressed"]
-[connection signal="mouse_entered" from="MainMenuUIManager/Buttons/Exit" to="MainMenuUIManager" method="_on_button_hover"]
-[connection signal="pressed" from="MainMenuUIManager/Buttons/Exit" to="MainMenuUIManager" method="_on_exit_pressed"]
+[connection signal="mouse_entered" from="MainMenuUIManager/VBoxContainer/HBoxContainer/Buttons/StartGame" to="MainMenuUIManager" method="_on_button_hover"]
+[connection signal="pressed" from="MainMenuUIManager/VBoxContainer/HBoxContainer/Buttons/StartGame" to="MainMenuUIManager" method="_on_start_game_pressed"]
+[connection signal="mouse_entered" from="MainMenuUIManager/VBoxContainer/HBoxContainer/Buttons/Options" to="MainMenuUIManager" method="_on_button_hover"]
+[connection signal="pressed" from="MainMenuUIManager/VBoxContainer/HBoxContainer/Buttons/Options" to="MainMenuUIManager" method="_on_options_pressed"]
+[connection signal="mouse_entered" from="MainMenuUIManager/VBoxContainer/HBoxContainer/Buttons/Credits" to="MainMenuUIManager" method="_on_button_hover"]
+[connection signal="pressed" from="MainMenuUIManager/VBoxContainer/HBoxContainer/Buttons/Credits" to="MainMenuUIManager" method="_on_credits_pressed"]
+[connection signal="mouse_entered" from="MainMenuUIManager/VBoxContainer/HBoxContainer/Buttons/Exit" to="MainMenuUIManager" method="_on_button_hover"]
+[connection signal="pressed" from="MainMenuUIManager/VBoxContainer/HBoxContainer/Buttons/Exit" to="MainMenuUIManager" method="_on_exit_pressed"]
+[connection signal="button_hovered" from="MainMenuUIManager/VBoxContainer/HBoxContainer/OptionsMenu" to="MainMenuUIManager" method="_on_button_hover"]
+[connection signal="close_requested" from="MainMenuUIManager/VBoxContainer/HBoxContainer/OptionsMenu" to="MainMenuUIManager" method="_on_options_pressed"]
+[connection signal="mouse_entered" from="MainMenuUIManager/VBoxContainer/HBoxContainer/CreditsContainer/Button" to="MainMenuUIManager" method="_on_button_hover"]
+[connection signal="pressed" from="MainMenuUIManager/VBoxContainer/HBoxContainer/CreditsContainer/Button" to="MainMenuUIManager" method="_on_credits_pressed"]
 
 [editable path="Room/Interactables/Prop_Curtains"]
 [editable path="Room/Interactables/Prop_Mixer"]
