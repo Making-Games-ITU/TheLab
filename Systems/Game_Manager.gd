@@ -131,6 +131,7 @@ func update_progression_level() -> void:
 	
 	if GameStats.body_disposed == 10 && enemies_spawned == false:
 	
+			await get_tree().create_timer(4.0).timeout
 			light_controller.turn_off_all_lights()
 			light_controller.turn_off_all_machines()
 			await get_tree().create_timer(4.0).timeout
