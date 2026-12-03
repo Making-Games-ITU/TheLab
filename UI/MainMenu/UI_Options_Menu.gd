@@ -5,6 +5,10 @@ extends Control
 # @onready var _sfx_slider: HSlider = %SFXSlider
 @onready var _resolution_option: OptionButton = %ResolutionOption
 @onready var _fullscreen_check: CheckButton = %FullscreenCheck
+@onready var _vsync_check: CheckButton = %VSyncCheck
+@onready var _brightness_slider: HSlider = $Brightness/HSlider
+@onready var _fps_slider: HSlider = $FPSLimiter/HSlider
+@onready var _sensitivity_slider: HSlider = $Sensitivity/HSlider
 @onready var _world_environment: WorldEnvironment = %WorldEnvironment
 
 const SETTINGS_PATH := "user://settings.cfg"
@@ -56,12 +60,20 @@ func _set_fps_limit(value: float) -> void:
 	Engine.max_fps = value
 	%FPSLimitValue.text = str(int(value))
 
+func _set_sensitivity(value: float) -> void:
+	GameStats.mouse_sensitivity = value
+	%SensitivityValue.text = "%.2f" % value
+
 func _save_settings() -> void:
 	_config.set_value("audio", "master", _master_slider.value)
 	# _config.set_value("audio", "music", _music_slider.value)
 	# _config.set_value("audio", "sfx", _sfx_slider.value)
 	_config.set_value("display", "resolution", _resolution_option.selected)
 	_config.set_value("display", "fullscreen", _fullscreen_check.button_pressed)
+	_config.set_value("display", "brightness", _brightness_slider.value)
+	_config.set_value("display", "vsync", _vsync_check.button_pressed)
+	_config.set_value("display", "fps_limit", _fps_slider.value)
+	_config.set_value("controls", "mouse_sensitivity", _sensitivity_slider.value)
 	_config.save(SETTINGS_PATH)
 
 func _load_settings() -> void:
@@ -73,19 +85,22 @@ func _load_settings() -> void:
 	# _sfx_slider.value = _config.get_value("audio", "sfx", 1.0)
 	_resolution_option.select(_config.get_value("display", "resolution", 0))
 	_fullscreen_check.set_pressed_no_signal(_config.get_value("display", "fullscreen", false))
+	_brightness_slider.set_value_no_signal(_config.get_value("display", "brightness", GameStats.game_brightness))
+	_vsync_check.set_pressed_no_signal(_config.get_value("display", "vsync", DisplayServer.window_get_vsync_mode() != DisplayServer.VSYNC_DISABLED))
+	_fps_slider.set_value_no_signal(_config.get_value("display", "fps_limit", Engine.max_fps))
+	_sensitivity_slider.set_value_no_signal(_config.get_value("controls", "mouse_sensitivity", GameStats.mouse_sensitivity))
 
 	_set_bus_volume(_master_slider.value)
 	# _set_bus_volume(_music_slider.value, MUSIC_BUS)
 	# _set_bus_volume(_sfx_slider.value, SFX_BUS)
 	_apply_fullscreen(_fullscreen_check.button_pressed)
+	_set_brightness(_brightness_slider.value)
+	_set_vsync(_vsync_check.button_pressed)
+	_set_fps_limit(_fps_slider.value)
+	_set_sensitivity(_sensitivity_slider.value)
 
 func _ready() -> void:
 	for res in RESOLUTIONS:
 		_resolution_option.add_item("%d x %d" % [res.x, res.y])
-
-	$Button.pressed.connect(hide)
-
-	# Save whenever the menu closes, instead of on every slider tick
-	visibility_changed.connect(func(): if not visible: _save_settings())
-
+	visibility_changed.connect(func(): if not is_visible_in_tree(): _save_settings())
 	_load_settings()

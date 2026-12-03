@@ -111,8 +111,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 
 	if event is InputEventMouseMotion and _can_look():
-		head.rotate_y(-event.relative.x * look_sensitivity)
-		camera.rotate_x(-event.relative.y * look_sensitivity)
+		var look_speed := look_sensitivity * GameStats.mouse_sensitivity / GameStats.DEFAULT_MOUSE_SENSITIVITY
+		head.rotate_y(-event.relative.x * look_speed)
+		camera.rotate_x(-event.relative.y * look_speed)
 		camera.rotation.x = clamp(camera.rotation.x, deg_to_rad(-80), deg_to_rad(80))
 	
 	if Input.is_action_just_pressed("escape"):
