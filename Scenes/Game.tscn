@@ -11530,11 +11530,12 @@ script = ExtResource("4_ax6kq")
 [node name="AudioManager" parent="." unique_id=1869149764 node_paths=PackedStringArray("audio_event") instance=ExtResource("5_8c4fr")]
 audio_event = NodePath("../Ambient")
 
-[node name="LightController" type="Node" parent="." unique_id=508098654 node_paths=PackedStringArray("lamp_lights", "area_lights", "machine_screens")]
+[node name="LightController" type="Node" parent="." unique_id=508098654 node_paths=PackedStringArray("lamp_lights", "area_lights", "lights_out_emitter", "machine_screens")]
 unique_name_in_owner = true
 script = ExtResource("119_jxguy")
 lamp_lights = [NodePath("../Room/Lights/env_ceiling_lamp/Cylinder/SpotLight3D3"), NodePath("../Room/Lights/env_ceiling_lamp/Cylinder/SpotLight3D3/OmniLight3D"), NodePath("../Room/Lights/env_ceiling_lamp2/Cylinder/SpotLight3D3"), NodePath("../Room/Lights/env_ceiling_lamp2/Cylinder/SpotLight3D3/OmniLight3D"), NodePath("../Room/Lights/env_ceiling_lamp7/Cylinder/SpotLight3D3"), NodePath("../Room/Lights/env_ceiling_lamp7/Cylinder/SpotLight3D3/OmniLight3D"), NodePath("../Room/Lights/env_ceiling_lamp4/Cylinder/SpotLight3D3"), NodePath("../Room/Lights/env_ceiling_lamp4/Cylinder/SpotLight3D3/OmniLight3D"), NodePath("../Room/Lights/env_ceiling_lamp6/Cylinder/SpotLight3D3"), NodePath("../Room/Lights/env_ceiling_lamp6/Cylinder/SpotLight3D3/OmniLight3D"), NodePath("../Room/Lights/env_ceiling_lamp3/Cylinder/SpotLight3D3"), NodePath("../Room/Lights/env_ceiling_lamp3/Cylinder/SpotLight3D3/OmniLight3D"), NodePath("../Room/Lights/env_ceiling_lamp5/Cylinder/SpotLight3D3"), NodePath("../Room/Lights/env_ceiling_lamp5/Cylinder/SpotLight3D3/OmniLight3D"), NodePath("../Room/Interactables/Centrifuge/Prop_Centrifuge/Prop_Rotor/OmniLight3D"), NodePath("../Room/Lights/Env_Machine_Surgical/Surgical_Machine/Top_Rotor/SpotLight3D"), NodePath("../Room/Lights/env_ceiling_red_lamp/Cylinder/SpotLight3D3/OmniLight3D"), NodePath("../Room/Lights/env_ceiling_red_lamp/Cylinder/SpotLight3D3")]
 area_lights = [NodePath("../Room/Lights/AreaLight3D"), NodePath("../Room/Lights/AreaLight3D"), NodePath("../Room/Lights/AreaLight3D2"), NodePath("../Room/Lights/AreaLight3D6"), NodePath("../Room/Lights/AreaLight3D3"), NodePath("../Room/Lights/AreaLight3D12"), NodePath("../Room/Lights/AreaLight3D11"), NodePath("../Room/Lights/AreaLight3D5"), NodePath("../Room/Lights/AreaLight3D7"), NodePath("../Room/Lights/AreaLight3D8"), NodePath("../Room/Lights/AreaLight3D9"), NodePath("../Room/Lights/AreaLight3D10"), NodePath("../Room/Lights/AreaLight3D4"), NodePath("../Room/Lights/AreaLight3D13")]
+lights_out_emitter = NodePath("FmodEventEmitter3D")
 machine_screens = [NodePath("../Room/Interactables/Sampler/Blood Collector/SubViewport"), NodePath("../Room/Interactables/Scanner/SubViewport"), NodePath("../Room/Interactables/Centrifuge/Prop_Centrifuge/Centrifuge_Screen/SubViewport"), NodePath("../Room/Interactables/Pipette/Pipette_Screen/SubViewport"), NodePath("../Room/Machines/Env_Computer/env_screen/SubViewport")]
 
 [node name="FmodEventEmitter3D" type="FmodEventEmitter3D" parent="LightController" unique_id=528756933]
@@ -18241,7 +18242,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2550454, 2.6475177, -11.17
 mesh = SubResource("ArrayMesh_d113q")
 
 [node name="Lower_Rotor" type="MeshInstance3D" parent="Room/Lights/Env_Machine_Surgical/Surgical_Machine" unique_id=1131787580]
-transform = Transform3D(0.9977056, 0, 0.06760635, 0, 1, 0, -0.06760635, 0, 0.9977056, -4.7683716e-07, -0.7489284, 4.7683716e-07)
+transform = Transform3D(0.9977055, 0, 0.067606345, 0, 1, 0, -0.067606345, 0, 0.9977055, -4.7683716e-07, -0.7489284, 4.7683716e-07)
 mesh = SubResource("ArrayMesh_biv0e")
 
 [node name="Top_Rotor" type="MeshInstance3D" parent="Room/Lights/Env_Machine_Surgical/Surgical_Machine" unique_id=575798141]
