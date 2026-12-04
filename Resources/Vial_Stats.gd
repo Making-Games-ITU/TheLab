@@ -10,8 +10,8 @@ const EMPTY_COLOR := Color(0.0, 0.0, 0.0)
 const DAMAGED_COLOR := Color(1.0, 1.0, 1.0)
 const BLOOD_COLOR := Color(1.0, 0.0, 0.0)
 const CHEMICAL_COLORS := {
-	Composite.HYDROGEN: Color(0.0, 1.0, 0.0),
-	Composite.NITROGEN: Color(0.0, 0.0, 1.0),
+	Composite.Artemisinin: Color(0.0, 1.0, 0.0),
+	Composite.Hydroxyurea: Color(0.0, 0.0, 1.0),
 }
 var empty: bool = true
 var liquid_material: ShaderMaterial = preload("res://World/Items/Test Tube/Test_tube_liquid_shader_material.tres")
@@ -24,13 +24,13 @@ var infection: InfectionType = InfectionType.NONE
 #TODO: What cures Cell mutation?
 
 # Chemical related stats
-enum Composite { NONE, HYDROGEN, NITROGEN }
+enum Composite { NONE, Artemisinin, Hydroxyurea }
 class Chemical:
 	var quantity: float = 0.0
 	var integrated: bool = false
 var chemicals: Dictionary[Composite, Chemical] = {
-	Composite.HYDROGEN: Chemical.new(), # A
-	Composite.NITROGEN: Chemical.new(), # B
+	Composite.Artemisinin: Chemical.new(), # A
+	Composite.Hydroxyurea: Chemical.new(), # B
 }
 
 # Centrifuge related stats
@@ -110,11 +110,11 @@ func centrifuge(speed: int) -> void:
 			return
 		else:
 			match key:
-				Composite.HYDROGEN:
+				Composite.Artemisinin:
 					if speed >= CHEMICAL_A_INTEGRATION_SPEED:
 						chemical.integrated = true
 						_conflicting_intergration = true
-				Composite.NITROGEN:
+				Composite.Hydroxyurea:
 					if speed >= CHEMICAL_B_INTEGRATION_SPEED:
 						chemical.integrated = true
 						_conflicting_intergration = true

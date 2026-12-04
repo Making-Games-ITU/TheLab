@@ -65,10 +65,10 @@ func _on_blood_injected() -> void:
 	
 func _on_chemical_added(chemicalColor : VialStats.Composite) -> void:
 	match chemicalColor:
-		VialStats.Composite.HYDROGEN:
+		VialStats.Composite.Artemisinin:
 			micrograph_shader.set_shader_parameter("chemical_color_1", VialStats.CHEMICAL_COLORS.get(chemicalColor))
 			micrograph_shader.set_shader_parameter("chemical_amount_1", 20)
-		VialStats.Composite.NITROGEN:
+		VialStats.Composite.Hydroxyurea:
 			micrograph_shader.set_shader_parameter("chemical_color_0", VialStats.CHEMICAL_COLORS.get(chemicalColor))
 			micrograph_shader.set_shader_parameter("chemical_amount_0", 20)
 		
@@ -84,13 +84,13 @@ func _set_cell_color(color: Color) -> void:
 
 
 func _set_mutation_parameters(percent: int) -> void:
-	if VialStats.chemicals[VialStats.Composite.NITROGEN].integrated:
+	if VialStats.chemicals[VialStats.Composite.Hydroxyurea].integrated:
 		micrograph_shader.set_shader_parameter("mutation_percentage", 0)
 	else:
 		micrograph_shader.set_shader_parameter("mutation_percentage", percent)
 
 func _set_parasite_parameters(amount: int) -> void:
-	if VialStats.chemicals[VialStats.Composite.HYDROGEN].integrated:
+	if VialStats.chemicals[VialStats.Composite.Artemisinin].integrated:
 		micrograph_shader.set_shader_parameter("parasite_amount", 0)
 	else:
 		micrograph_shader.set_shader_parameter("parasite_amount", amount)

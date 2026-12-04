@@ -6656,7 +6656,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.13224041, -0.015143156, -0
 [node name="ChemA" type="Node3D" parent="Room/Interactables/FlasksOnShelf/FlaskA" unique_id=1094829499 node_paths=PackedStringArray("placeback_sound", "area", "sound_emitter", "uninteractable_sound", "outline_meshes")]
 transform = Transform3D(0.24999994, 0, -2.9802322e-08, 0, 0.24999993, 0, 5.2154064e-08, 0, 0.24999996, 0.0009421706, 0.07650334, -0.017264605)
 script = ExtResource("15_pvjb5")
-chemical_name = "Nitrogen"
+chemical_name = "Hydroxyurea"
 composite = 1
 placeback_sound = NodePath("PlacebackChemSound")
 prompt_text = "Take"
@@ -6698,7 +6698,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.14252472, -0.015143156, 0.0
 [node name="ChemB" type="Node3D" parent="Room/Interactables/FlasksOnShelf/FlaskB" unique_id=617708475 node_paths=PackedStringArray("placeback_sound", "area", "sound_emitter", "uninteractable_sound", "outline_meshes")]
 transform = Transform3D(0.24999994, 0, -2.9802322e-08, 0, 0.24999993, 0, 5.2154064e-08, 0, 0.24999996, -0.0016491413, 0.07650334, 0.00680387)
 script = ExtResource("15_pvjb5")
-chemical_name = "Hydrogen"
+chemical_name = "Artemisinin"
 composite = 2
 placeback_sound = NodePath("PlacebackChemSound")
 prompt_text = "Take"

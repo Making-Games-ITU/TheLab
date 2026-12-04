@@ -193,15 +193,15 @@ func check_if_successful() -> void:
 	
 	match VialStats.infection:
 		1: #Mutation
-			_check_wrong_chemical(VialStats.Composite.HYDROGEN)
-			print("check hydrogen")
+			_check_wrong_chemical(VialStats.Composite.Artemisinin)
+			print("check Artemisinin")
 		2: #Parasites
-			_check_wrong_chemical(VialStats.Composite.NITROGEN)
+			_check_wrong_chemical(VialStats.Composite.Hydroxyurea)
 			print("check nitroggen")
 		3: #both
-			if VialStats.chemicals[VialStats.Composite.NITROGEN].quantity <= 0.0:
+			if VialStats.chemicals[VialStats.Composite.Hydroxyurea].quantity <= 0.0:
 				VialStats.infection =  VialStats.InfectionType.CELL_MUTATION
-			elif VialStats.chemicals[VialStats.Composite.HYDROGEN].quantity <= 0.0:
+			elif VialStats.chemicals[VialStats.Composite.Artemisinin].quantity <= 0.0:
 				VialStats.infection =  VialStats.InfectionType.PARASITES
 			else:
 				GameStats.body_state = 1
