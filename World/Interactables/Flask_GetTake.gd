@@ -15,7 +15,7 @@ func _update_prompt() -> void:
 	if PlayerStats.is_holding == PlayerStats.HoldState.NONE:
 		prompt_text = "Take " + chemical_name
 	elif PlayerStats.is_holding == PlayerStats.HoldState.CHEMICAL:
-		prompt_text = "Place flask back"
+		prompt_text = "Place vial back"
 	else:
 		prompt_text = "Hands are full"
 	InteractionPrompt.instance.show_prompt(prompt_text)

@@ -24,11 +24,11 @@ func _update_prompt() -> void:
 		return
 	elif vial_in():
 		if VialStats.empty:
-			prompt_text = "Vial is empty"
+			prompt_text = "Test tube is empty"
 		else:
-			prompt_text = "Analyze vial"
+			prompt_text = "Analyze test tube"
 	else:
-		prompt_text = "No vial placed"
+		prompt_text = "No test tube placed"
 	InteractionPrompt.instance.show_prompt(prompt_text)
 
 func interact(_interactor: Node) -> void:
@@ -49,6 +49,7 @@ func _enter_microscope() -> void:
 	%Micrograph.visible = true
 	%ExitFullscreenImage.visible = true
 	PlayerStats.is_analyzing = true
+	PlayerStats.current_microscope = self
 	AudioManager.one_shot(sound_emitter)
 	ambient_sound.play()
 	print("Analyzing")
@@ -58,6 +59,7 @@ func _exit_mircoscope() -> void:
 	%Micrograph.visible = false
 	%ExitFullscreenImage.visible = false
 	PlayerStats.is_analyzing = false
+	PlayerStats.current_microscope = null
 	AudioManager.one_shot(exit_sound)
 	ambient_sound.stop()
 	print("Returning from analyzing")

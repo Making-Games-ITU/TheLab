@@ -119,10 +119,11 @@ func _unhandled_input(event: InputEvent) -> void:
 	
 	if event.is_action_pressed("escape"):
 		if PlayerStats.is_analyzing:
-			%Micrograph.visible = false
-			%ExitFullscreenImage.visible = false
-			PlayerStats.is_analyzing = false
-			print("Escape exit")
+			# The microscope's own exit, same as pressing E: it also stops its ambient sound and emits
+			# microscope_exit, which ends the eyeball scare
+			var microscope := PlayerStats.current_microscope
+			microscope._exit_mircoscope()
+			microscope._update_prompt()
 		elif PlayerStats.is_sitting:
 			PlayerStats.current_chair.stand(self)
 			get_viewport().set_input_as_handled() # What is this for again?

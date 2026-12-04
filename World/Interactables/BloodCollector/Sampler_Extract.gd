@@ -23,9 +23,9 @@ func _update_prompt() -> void:
 			else:
 				prompt_text = "No body to extract from"
 		else:
-			prompt_text = "Vial not empty"
+			prompt_text = "Test tube not empty"
 	else:
-		prompt_text = "No vial in vial slot"
+		prompt_text = "No test tube in slot"
 	InteractionPrompt.instance.show_prompt(prompt_text)
 
 func _on_interact(_interactor: Node) -> void:

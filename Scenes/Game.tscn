@@ -14562,7 +14562,7 @@ transform = Transform3D(-0.0119203925, 0, 0.99992895, 0, 1, 0, -0.99992895, 0, -
 transform = Transform3D(0.96555775, 0, 0.26018894, 0, 1, 0, -0.26018894, 0, 0.96555775, -0.123539925, 0.011526585, 0.2134484)
 script = ExtResource("35_b5esp")
 vial_place_sound = NodePath("PlaceVialBackSound")
-prompt_text = "Take Empty Vial"
+prompt_text = "Take Empty Test Tube"
 area = NodePath("Area3D")
 sound_emitter = NodePath("TakeEmptyVialSound")
 uninteractable_sound = NodePath("UninteractableSound")
@@ -14620,7 +14620,7 @@ shape = SubResource("BoxShape3D_3hsde")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.010953337, 0.3500964, 0.0080628395)
 script = ExtResource("38_6gicp")
 dispose_chemical_sound = NodePath("DisposeChemicalSound")
-prompt_text = "Dispose Vial"
+prompt_text = "Dispose Test Tube"
 area = NodePath("Area3D")
 sound_emitter = NodePath("DisposeVialSound")
 uninteractable_sound = NodePath("UninteractableSound")
@@ -14974,7 +14974,7 @@ transform = Transform3D(0.49999994, 0, 0, 0, 0.49999994, 0, 0, 0, 0.5, 0, 0, -0.
 script = ExtResource("53_oaw2t")
 take_vial_sound = NodePath("TakeVialSound")
 vial_slot = 2
-prompt_text = "Place vial"
+prompt_text = "Place test tube"
 anim = NodePath("../Blood Collector/VialSlotModel/SampleCollectorVialMarker/AnimationPlayer")
 area = NodePath("Area3D2")
 sound_emitter = NodePath("InsertVialSound")
@@ -15756,7 +15756,7 @@ position = Vector2(205, -2)
 script = ExtResource("70_fe81d")
 take_vial_sound = NodePath("TakeVialSound")
 vial_slot = 4
-prompt_text = "Place vial"
+prompt_text = "Place test tube"
 area = NodePath("Area3D")
 sound_emitter = NodePath("PlaceVialSound")
 uninteractable_sound = NodePath("UnintearactableSound")
@@ -15939,7 +15939,7 @@ grow_vertical = 2
 theme_override_colors/font_color = Color(0, 1, 0, 1)
 theme_override_fonts/font = ExtResource("8_wjrn6")
 theme_override_font_sizes/font_size = 64
-text = "No vial"
+text = "No tube"
 
 [node name="TextureRect4" type="TextureRect" parent="Room/Interactables/Centrifuge/Prop_Centrifuge/Centrifuge_Screen/SubViewport/Control" unique_id=138621179]
 layout_mode = 1
@@ -16156,7 +16156,7 @@ transform = Transform3D(-0.49771369, 0, 0.04776375, 0, 0.5, 0, -0.04776375, 0, -
 script = ExtResource("78_s7idu")
 take_vial_sound = NodePath("VialTakeSound")
 vial_slot = 3
-prompt_text = "Insert vial"
+prompt_text = "Insert test tube"
 anim = NodePath("../Prop_Centrifuge/Prop_Rotor/Marker3D/AnimationPlayer")
 area = NodePath("Area3D")
 sound_emitter = NodePath("VialInsertSound")
@@ -16220,8 +16220,8 @@ transform = Transform3D(0.99945307, -0.020176375, -0.026205225, 0.018402852, -0.
 [node name="Label" parent="Room/Interactables/Pipette/Pipette_Note/Note Viewport/Control" parent_id_path=PackedInt32Array(2115422304, 302951096) index="1" unique_id=131675369]
 text = "To use the pipette:
 
--	Insert the flask into the bottom slot
--	Insert the vial into the left slot
+-	Insert the vial into the bottom slot
+-	Insert the test tube into the left slot
 -	Press start"
 
 [node name="Area3D" type="Area3D" parent="Room/Interactables/Pipette/Pipette_Note" unique_id=1145594211]
@@ -16246,7 +16246,7 @@ transform = Transform3D(0.46424288, 0, -0.1856839, 0, 0.49999994, 0, 0.18568392,
 script = ExtResource("79_ywtvq")
 take_vial_sound = NodePath("TakeVialSound")
 vial_slot = 5
-prompt_text = "Instert vial"
+prompt_text = "Insert test tube"
 anim = NodePath("Pipette_Vial_Marker/AnimationPlayer")
 area = NodePath("Area3D")
 sound_emitter = NodePath("PlaceVialSound")
@@ -16309,7 +16309,7 @@ normal_size = Vector3(0.04, 0.04, 0.04)
 transform = Transform3D(0.46424282, 0, -0.18568403, 0, 0.49999967, 0, 0.185684, 0, 0.4642427, -0.087097764, 1.3547394, 0.035467386)
 script = ExtResource("80_un5dn")
 take_flask_sound = NodePath("TakeFlaskSound")
-prompt_text = "Instert flask"
+prompt_text = "Insert vial"
 anim = NodePath("Flask_Marker/Flask_Model/AnimationPlayer")
 area = NodePath("Area3D")
 sound_emitter = NodePath("PlaceFlaskSound")
@@ -16951,7 +16951,7 @@ grow_vertical = 2
 theme_override_colors/font_color = Color(0, 1, 0, 1)
 theme_override_fonts/font = ExtResource("8_wjrn6")
 theme_override_font_sizes/font_size = 40
-text = "No flask"
+text = "No vial"
 
 [node name="Pipette_Chemical_Amount_Label" type="Label" parent="Room/Interactables/Pipette/Pipette_Screen/SubViewport/Control/TabContainer/Home" unique_id=1178067901]
 unique_name_in_owner = true

@@ -10,14 +10,14 @@ func focus() -> void:
 func _update_prompt() -> void:
 	if vial_slot == GameStats.vial_location:
 		if PlayerStats.is_holding == PlayerStats.HoldState.NONE:
-			prompt_text = "Take vial"
+			prompt_text = "Take test tube"
 		else:
 			prompt_text = "Hands are full"
 	else:
 		if PlayerStats.is_holding == PlayerStats.HoldState.VIAL:
-			prompt_text = "Insert vial"
+			prompt_text = "Insert test tube"
 		else:
-			prompt_text = "No vial in hand"
+			prompt_text = "No test tube in hand"
 	InteractionPrompt.instance.show_prompt(prompt_text)
 
 func interact(_interactor: Node) -> void:

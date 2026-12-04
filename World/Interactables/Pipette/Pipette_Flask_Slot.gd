@@ -13,14 +13,14 @@ func focus() -> void:
 func _update_prompt() -> void:
 	if GameStats.flask_in_pipette:
 		if PlayerStats.is_holding == PlayerStats.HoldState.NONE:
-			prompt_text = "Take flask"
+			prompt_text = "Take vial"
 		else:
 			prompt_text = "Hands are full"
 	else:
 		if PlayerStats.is_holding == PlayerStats.HoldState.CHEMICAL:
-			prompt_text = "Insert flask"
+			prompt_text = "Insert vial"
 		else:
-			prompt_text = "No flask to insert"
+			prompt_text = "No vial to insert"
 	InteractionPrompt.instance.show_prompt(prompt_text)
 
 func interact(_interactor: Node) -> void:
@@ -57,7 +57,7 @@ func _take_flask():
 	PlayerStats.is_holding = PlayerStats.HoldState.CHEMICAL
 	PlayerStats.current_chemical_name = GameStats.pipette_current_chemical_name
 	GameStats.pipette_current_chemical_name = ""
-	_pipette_chemical_name_label.text = "No flask"
+	_pipette_chemical_name_label.text = "No vial"
 	AudioManager.one_shot(take_flask_sound)
 	_update_prompt()
 	print("Picked up flask from pipette flask slot")

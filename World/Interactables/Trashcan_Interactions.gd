@@ -11,11 +11,11 @@ func focus() -> void:
 	
 func _update_prompt() -> void:
 	if PlayerStats.is_holding == PlayerStats.HoldState.VIAL:
-		prompt_text = "Dispose vial"
+		prompt_text = "Dispose test tube"
 	elif PlayerStats.is_holding == PlayerStats.HoldState.CHEMICAL:
-		prompt_text = "Dispose chemical"
+		prompt_text = "Dispose vial"
 	else:
-		prompt_text = "No vial to dispose"
+		prompt_text = "Nothing to dispose"
 	InteractionPrompt.instance.show_prompt(prompt_text)
 
 func interact(_interactor: Node) -> void:

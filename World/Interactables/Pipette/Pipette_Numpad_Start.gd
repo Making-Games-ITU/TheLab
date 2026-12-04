@@ -24,9 +24,9 @@ func _update_prompt() -> void:
 		if GameStats.flask_in_pipette:
 			prompt_text = "Inject chemical"
 		else:
-			prompt_text = "No chemical in chemical vial slot"
+			prompt_text = "No vial in chemical slot"
 	else:
-		prompt_text = "No blood sample in vial slot"
+		prompt_text = "No blood sample in test tube slot"
 	InteractionPrompt.instance.show_prompt(prompt_text)
 
 func _on_interact(_interactor: Node) -> void:

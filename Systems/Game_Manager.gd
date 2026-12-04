@@ -215,9 +215,11 @@ func check_if_successful() -> void:
 	_check_if_cured()
 
 func _check_if_cured() -> void:
-	corpse.change_character_sickness_level(1)
 	_set_danger_level()
 	if GameStats.body_state == 1:
+		# Only a cure makes the body look healthy. A worse result already set its look in
+		# _check_body_state(), and a partial treatment keeps the look it has.
+		corpse.change_character_sickness_level(1)
 		GameStats.cured += 1
 
 func _check_wrong_chemical(chemical : VialStats.Composite) -> void:

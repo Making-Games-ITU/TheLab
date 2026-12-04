@@ -12,17 +12,17 @@ func focus() -> void:
 func _update_prompt() -> void:
 	if GameStats.vial_location == GameStats.VialLocation.NONE:
 		if PlayerStats.is_holding == PlayerStats.HoldState.NONE:
-			prompt_text = "Take vial"
+			prompt_text = "Take test tube"
 		else:
 			prompt_text = "Hands full"
 	else:
 		if PlayerStats.is_holding == PlayerStats.HoldState.VIAL and VialStats.empty:
-			prompt_text = "Place vial back"
+			prompt_text = "Place test tube back"
 		else:
 			if GameStats.vial_location == GameStats.VialLocation.PLAYER:
-				prompt_text = "Vial not empty"
+				prompt_text = "Test tube not empty"
 			else:
-				prompt_text = "Vial already in use"
+				prompt_text = "Test tube already in use"
 	InteractionPrompt.instance.show_prompt(prompt_text)
 
 func interact(_interactor: Node) -> void:

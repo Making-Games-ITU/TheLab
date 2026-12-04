@@ -19,14 +19,14 @@ func vial_in() -> bool:
 func _update_prompt() -> void:
 	if vial_in():
 		if VialStats.empty:
-			prompt_text = "Vial is empty"
+			prompt_text = "Test tube is empty"
 		else:
 			if GameStats.body_exists:
 				prompt_text = "Inject serum"
 			else:
 				prompt_text = "No body to inject into"
 	else:
-		prompt_text = "No vial in vial slot"
+		prompt_text = "No test tube in slot"
 	InteractionPrompt.instance.show_prompt(prompt_text)
 
 func _on_interact(_interactor: Node) -> void:
