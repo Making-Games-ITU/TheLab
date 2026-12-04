@@ -14,7 +14,7 @@ var targ: Vector3
 
 
 
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	if(hunting == false || GameStats.is_game_over) : return
 	targ = target.global_position
 	agent.target_position = targ

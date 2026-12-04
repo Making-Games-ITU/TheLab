@@ -69,7 +69,7 @@ func _set_vsync(enabled: bool) -> void:
 		DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
 		
 func _set_fps_limit(value: float) -> void:
-	Engine.max_fps = value
+	Engine.max_fps = int(value)
 	%FPSLimitValue.text = str(int(value))
 
 func _set_sensitivity(value: float) -> void:

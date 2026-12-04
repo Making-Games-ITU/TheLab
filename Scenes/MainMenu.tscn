@@ -52,6 +52,7 @@
 [ext_resource type="PackedScene" uid="uid://dckgv8kqvmv4m" path="res://Notes/note_postnote.tscn" id="47_v0oi3"]
 [ext_resource type="PackedScene" uid="uid://bh0v05d78wm13" path="res://Notes/note_document.tscn" id="48_4w7sl"]
 [ext_resource type="Script" uid="uid://4gtrmv6i0dt3" path="res://Systems/Shader_Warmup.gd" id="49_warmup"]
+[ext_resource type="PackedScene" path="res://UI/ContentWarning/content_warning.tscn" id="50_contentwarning"]
 
 [sub_resource type="Environment" id="Environment_rrcx7"]
 background_energy_multiplier = 0.0
@@ -1513,6 +1514,8 @@ theme_override_styles/background = SubResource("StyleBoxFlat_oor3o")
 theme_override_styles/fill = SubResource("StyleBoxFlat_h64ul")
 show_percentage = false
 
+[node name="ContentWarning" parent="." instance=ExtResource("50_contentwarning")]
+
 [connection signal="mouse_entered" from="MainMenuUIManager/VBoxContainer/HBoxContainer/Buttons/StartGame" to="MainMenuUIManager" method="_on_button_hover"]
 [connection signal="pressed" from="MainMenuUIManager/VBoxContainer/HBoxContainer/Buttons/StartGame" to="MainMenuUIManager" method="_on_start_game_pressed"]
 [connection signal="mouse_entered" from="MainMenuUIManager/VBoxContainer/HBoxContainer/Buttons/Options" to="MainMenuUIManager" method="_on_button_hover"]
@@ -1525,6 +1528,7 @@ show_percentage = false
 [connection signal="close_requested" from="MainMenuUIManager/VBoxContainer/HBoxContainer/OptionsMenu" to="MainMenuUIManager" method="_on_options_pressed"]
 [connection signal="mouse_entered" from="MainMenuUIManager/VBoxContainer/HBoxContainer/CreditsContainer/Button" to="MainMenuUIManager" method="_on_button_hover"]
 [connection signal="pressed" from="MainMenuUIManager/VBoxContainer/HBoxContainer/CreditsContainer/Button" to="MainMenuUIManager" method="_on_credits_pressed"]
+[connection signal="finished" from="ShaderWarmup" to="ContentWarning" method="show_warning"]
 
 [editable path="Room/Interactables/Prop_Curtains"]
 [editable path="Room/Interactables/Prop_Mixer"]
