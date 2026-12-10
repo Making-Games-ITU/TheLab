@@ -12,7 +12,7 @@ phrases = Array[Dictionary]([{
 }, {
 "end": 3.8,
 "start": 2.5,
-"text": "You should be Sergey Markov  "
+"text": "You should be the junior scientist we requested  "
 }, {
 "end": 5.5,
 "start": 4.38,
@@ -46,7 +46,7 @@ script = ExtResource("2_p6gug")
 phrases = Array[Dictionary]([{
 "end": 2.0,
 "start": 0.0,
-"text": "I was sent here by GRAKOWICZ to bring you this. "
+"text": "I was sent here by the Head of Council to bring you this. "
 }, {
 "end": 4.0,
 "start": 2.5,

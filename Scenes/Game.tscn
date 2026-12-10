@@ -12342,22 +12342,22 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6473917, 0, -0.7392761)
 [node name="Prop_Closet_Storage" parent="Room/NavigationRegion3D/Storage" unique_id=1322947913 instance=ExtResource("89_ymp40")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.30165535, 0.030189991, 0.5397688)
 
-[node name="Cube_023" parent="Room/NavigationRegion3D/Storage/Prop_Closet_Storage/Closet" parent_id_path=PackedInt32Array(1322947913, 1032181265) index="0" unique_id=1340666293]
+[node name="Cube_023" parent="Room/NavigationRegion3D/Storage/Prop_Closet_Storage/Closet" parent_id_path=PackedInt32Array(1322947913, 1432629043) index="0" unique_id=189987048]
 transform = Transform3D(0.9847963, 0, 0.17371324, 0, 1, 0, -0.17371324, 0, 0.9847963, -0.40623677, 1.2193931, -0.18920648)
 
-[node name="Cube_025" parent="Room/NavigationRegion3D/Storage/Prop_Closet_Storage/Closet" parent_id_path=PackedInt32Array(1322947913, 1032181265) index="2" unique_id=808463335]
+[node name="Cube_025" parent="Room/NavigationRegion3D/Storage/Prop_Closet_Storage/Closet" parent_id_path=PackedInt32Array(1322947913, 1432629043) index="2" unique_id=1165160077]
 transform = Transform3D(0.9980103, 0, -0.06305108, 0, 1, 0, 0.06305108, 0, 0.9980103, 0.40623674, 0.33802077, -0.18920648)
 
 [node name="Prop_Closet_Storage2" parent="Room/NavigationRegion3D/Storage" unique_id=792493778 instance=ExtResource("89_ymp40")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.1489224, 0.060379982, -1.4530705)
 
-[node name="Cube_023" parent="Room/NavigationRegion3D/Storage/Prop_Closet_Storage2/Closet" parent_id_path=PackedInt32Array(792493778, 1032181265) index="0" unique_id=1340666293]
+[node name="Cube_023" parent="Room/NavigationRegion3D/Storage/Prop_Closet_Storage2/Closet" parent_id_path=PackedInt32Array(792493778, 1432629043) index="0" unique_id=189987048]
 transform = Transform3D(0.9986644, 0, 0.051666856, 0, 1, 0, -0.051666856, 0, 0.9986644, -0.40623677, 1.2193931, -0.18920648)
 
-[node name="Cube_025" parent="Room/NavigationRegion3D/Storage/Prop_Closet_Storage2/Closet" parent_id_path=PackedInt32Array(792493778, 1032181265) index="2" unique_id=808463335]
+[node name="Cube_025" parent="Room/NavigationRegion3D/Storage/Prop_Closet_Storage2/Closet" parent_id_path=PackedInt32Array(792493778, 1432629043) index="2" unique_id=1165160077]
 transform = Transform3D(0.99973977, 0, -0.022809424, 0, 1, 0, 0.022809424, 0, 0.99973977, 0.40623665, 0.33802077, -0.18920648)
 
-[node name="Cube_026" parent="Room/NavigationRegion3D/Storage/Prop_Closet_Storage2/Closet" parent_id_path=PackedInt32Array(792493778, 1032181265) index="3" unique_id=1459515881]
+[node name="Cube_026" parent="Room/NavigationRegion3D/Storage/Prop_Closet_Storage2/Closet" parent_id_path=PackedInt32Array(792493778, 1432629043) index="3" unique_id=1502684630]
 transform = Transform3D(0.99992776, 0, 0.012020995, 0, 1, 0, -0.012020995, 0, 0.99992776, -0.40623677, 0.33802077, -0.18920648)
 
 [node name="env_locker2" parent="Room/NavigationRegion3D/Storage" unique_id=1582727982 instance=ExtResource("90_cshk5")]
@@ -14246,12 +14246,12 @@ outline_meshes = [NodePath("Skeleton3D/Note")]
 transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, 0, 1.2287274e-10, 0.061257716)
 show_distance = 1.0
 
-[node name="Skeleton3D" parent="Room/Interactables/Notes/Body_request_Note" index="1" unique_id=469442063]
+[node name="Skeleton3D" parent="Room/Interactables/Notes/Body_request_Note" index="1" unique_id=994017146]
 bones/1/position = Vector3(0, 0, -0.055)
 bones/2/position = Vector3(-2.891475e-16, -8.0800915e-13, -1.8481736e-05)
 bones/2/scale = Vector3(1, 0.99999994, 0.99999994)
 
-[node name="Note" parent="Room/Interactables/Notes/Body_request_Note/Skeleton3D" index="0" unique_id=2053084288]
+[node name="Note" parent="Room/Interactables/Notes/Body_request_Note/Skeleton3D" index="0" unique_id=1269367753]
 transform = Transform3D(1, -2.9802322e-08, 3.7252903e-09, 5.9604645e-08, 1.0000001, 1.3969839e-08, 7.450581e-09, -1.4901161e-08, 1, -0.0077495575, 0.0033512115, 0.05263281)
 surface_material_override/1 = SubResource("StandardMaterial3D_4aq24")
 
@@ -14262,7 +14262,7 @@ transform = Transform3D(0.99945307, -0.020176375, -0.026205225, 0.018402852, -0.
 text = "!!ORDERING SAMPLES!!
 IMPORTANT
 There is a limited number of subjects, please utilize the subject as much as possible before disposal. Thank you for your understanding.
-PD: the first body is not infected. It might be useful for you to see what \"healthy\" means.
+PD: the first body is not infected, use it as a control.
 "
 
 [node name="Area3D" type="Area3D" parent="Room/Interactables/Notes/Body_request_Note" unique_id=1879600384]
@@ -14292,7 +14292,7 @@ sound_emitter = NodePath("StartReadingSound")
 normal_size = Vector3(0.04, 0.04, 0.04)
 show_distance = 1.0
 
-[node name="Skeleton3D" parent="Room/Interactables/Notes/Note_document" index="1" unique_id=670111044]
+[node name="Skeleton3D" parent="Room/Interactables/Notes/Note_document" index="1" unique_id=1050638786]
 transform = Transform3D(-0.26388606, 0, 0.96455383, 0, 1, 0, -0.96455383, 0, -0.26388606, 0, 0, 0)
 bones/1/position = Vector3(0, 0, -0.22)
 bones/3/position = Vector3(0, 0.0009948967, 8.286428e-20)
@@ -14300,17 +14300,18 @@ bones/4/position = Vector3(0, 0.0009948967, 8.2864285e-20)
 bones/5/position = Vector3(0, 0.0009948967, 8.609377e-18)
 bones/5/rotation = Quaternion(-3.0313983e-16, 0, 0, 1)
 
-[node name="Cube_027" parent="Room/Interactables/Notes/Note_document/Skeleton3D" index="0" unique_id=176868951]
+[node name="Cube_027" parent="Room/Interactables/Notes/Note_document/Skeleton3D" index="0" unique_id=1183676801]
 material_overlay = SubResource("StandardMaterial3D_3ev3l")
 
 [node name="Camera Marker" parent="Room/Interactables/Notes/Note_document/Skeleton3D" index="1" unique_id=819025313]
 transform = Transform3D(0.98384583, 0.17645861, -0.030162623, 0, 0.16848938, 0.98570347, 0.17901795, -0.96978027, 0.16576758, 0.18000019, 0.27199996, 0.069000244)
 
 [node name="Label" parent="Room/Interactables/Notes/Note_document/Note Viewport/Control/TextureRect" parent_id_path=PackedInt32Array(832524248, 1592876479) index="0" unique_id=1296143046]
-text = "I am writing this guide once again, because SOMEBODY keeps magically losing the paper. The procedure itself is not that hard, just take an empty test tube, go to the blood collector machine and press some buttons, you will figure. After you get the warm blood, you will have to centrifuge it before using the microscope. That is pretty much it, I do not remember how the pipetting tool works, you can probably find the documentation somewhere else. After modifying the blood, it can be inserted back as a serum.
-PLEASE do not lose this paper, I am sick of rewriting this guide.
+text = "To whoever is going to replace me, I deeply apologize for the conditions of our machinery. Most of our original lab equipment is unusable due to the lack of maintenance, so I apologize if this is not the high-standards you are used to.
 
-Aleksei Kravchenko"
+Since the machines are not the usually required for this kind of testing, neither is the procedure. From the machines behind you can collect blood samples in an empty vial. When you have that, you can start researching it. Without a centrifuge is very hard to research anything about the content of blood: I requested one to the colony council but it hasn't arrived yet. I hope it'll be there when you start working. Shit, it's impossible to work in this conditions.
+
+In the end, I think I'm fine with being replaced. I'm so sick of this."
 
 [node name="StartReadingSound" type="FmodEventEmitter3D" parent="Room/Interactables/Notes/Note_document" unique_id=1140588135]
 event_name = "event:/StartReading"
@@ -14452,13 +14453,15 @@ theme_override_constants/line_spacing = 25
 theme_override_constants/paragraph_spacing = -1
 theme_override_fonts/font = ExtResource("30_r6lsp")
 theme_override_font_sizes/font_size = 24
-text = "This is serious matter MARKOV. You have been assigned  to perform a task without questioning the methods. Everything that is preformed in the lab, stays in the lab. Breaking the rule, will result in consequenses.
+text = "What remains of the colony council has chosen you, as the last uninfected teamster, to assemble the serum. Samples deteriorate quickly as the infection advances, so DO NOT WASTE any test recipient.
 
-We need you to find a solution that kills the unknown virus. You will receive samples, which can be tested on.
+The old science team assembled two experimental substances, which can be mixed with blood in multiple ways.
 
-You are not entitled to gain more information then provided. Furfill this task, and you will be compensated 4.600.000 Kc. 
+Good luck. We know this is not your field, but we need you.
 
-Grakowicz"
+Head of Council
+
+Head of the exomoon colony Kepler-1625b CXI."
 autowrap_mode = 2
 
 [node name="StartReadingSound" type="FmodEventEmitter3D" parent="Room/Interactables/Notes/Note_document_under_the_door" unique_id=1756855889]
@@ -14485,7 +14488,7 @@ sound_emitter = NodePath("StartReadingSound")
 [node name="interactable_indecator" parent="Room/Interactables/Notes/Note_document3" index="0" unique_id=2142793944]
 show_distance = 1.0
 
-[node name="Skeleton3D" parent="Room/Interactables/Notes/Note_document3" index="1" unique_id=670111044]
+[node name="Skeleton3D" parent="Room/Interactables/Notes/Note_document3" index="1" unique_id=1050638786]
 transform = Transform3D(0.98772645, 0, 0.15619361, 0, 1, 0, -0.15619361, 0, 0.98772645, 0, 0, 0)
 bones/1/position = Vector3(0, 0, -0.2)
 bones/3/position = Vector3(0, 0.0009948967, 8.286428e-20)
@@ -14495,7 +14498,7 @@ bones/4/rotation = Quaternion(-0.02, 0, 0, 1)
 bones/5/position = Vector3(0, 0.001, 0)
 bones/5/rotation = Quaternion(0.2, 0, 0, 1)
 
-[node name="Cube_027" parent="Room/Interactables/Notes/Note_document3/Skeleton3D" index="0" unique_id=176868951]
+[node name="Cube_027" parent="Room/Interactables/Notes/Note_document3/Skeleton3D" index="0" unique_id=1183676801]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0068823397, 0, 0.0066256523)
 material_overlay = SubResource("StandardMaterial3D_ywtvq")
 
@@ -14503,9 +14506,11 @@ material_overlay = SubResource("StandardMaterial3D_ywtvq")
 transform = Transform3D(0.9984729, -0.05524332, 0, 0.009307913, 0.16823208, 0.98570347, -0.054453533, -0.9841982, 0.16848938, 0.09720803, 0.1941397, -0.020659897)
 
 [node name="Label" parent="Room/Interactables/Notes/Note_document3/Note Viewport/Control/TextureRect" parent_id_path=PackedInt32Array(1890468210, 1592876479) index="0" unique_id=1296143046]
-text = "If you want to mix chemicals, please use the Planetary Centrifugal Mixer. I have ordered more chemicals, they should arrive in aproximatly 2 days. If they do not arrive within these days, please contact the depot: 30 42 91 84
+text = "I'm so sick of trying and trying and trying, OVER AND OVER. We are running out of bodies: in no time there will be nothing more to experiment on, and what are we going to do then?!
 
-Aleksei Kravchenko"
+But after all, there's not a lot we can do. This nonsense disease seems to be fucking impossible to cure. Every time I feel like we are close to the solution, the disease spreads even more. HOW IS IT EVEN POSSIBLE?!
+
+All this work and the best we've managed to do is creating two vaccines that one day they work, and the other don't! But we must be close. We MUST. I know that, I feel it. Otherwise, I'll be replaced. I don't want to end up the same way of my predeccessor. That's some truly horrible fate."
 
 [node name="StartReadingSound" type="FmodEventEmitter3D" parent="Room/Interactables/Notes/Note_document3" unique_id=2105589597]
 event_name = "event:/StartReading"
@@ -16205,12 +16210,12 @@ outline_meshes = [NodePath("Skeleton3D/Note")]
 transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, -0.010209445, -4.5401977e-10, 0.054237492)
 show_distance = 1.0
 
-[node name="Skeleton3D" parent="Room/Interactables/Pipette/Pipette_Note" index="1" unique_id=469442063]
+[node name="Skeleton3D" parent="Room/Interactables/Pipette/Pipette_Note" index="1" unique_id=994017146]
 bones/1/position = Vector3(0, 0, -0.055)
 bones/2/position = Vector3(-2.891475e-16, -8.0800915e-13, -1.8481736e-05)
 bones/2/scale = Vector3(1, 0.99999994, 0.99999994)
 
-[node name="Note" parent="Room/Interactables/Pipette/Pipette_Note/Skeleton3D" index="0" unique_id=2053084288]
+[node name="Note" parent="Room/Interactables/Pipette/Pipette_Note/Skeleton3D" index="0" unique_id=1269367753]
 transform = Transform3D(1, -2.9802322e-08, 3.7252903e-09, 5.9604645e-08, 1.0000001, 1.3969839e-08, 7.450581e-09, -1.4901161e-08, 1, -0.0077495575, 0.0033512115, 0.05263281)
 surface_material_override/1 = SubResource("StandardMaterial3D_oh4yx")
 
@@ -17104,7 +17109,7 @@ player = NodePath("../../Player")
 [node name="env_ceiling_lamp8" parent="Room/SecondRoom" unique_id=1858274480 instance=ExtResource("111_uourf")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 12.223913, 2.6358595, 13.462999)
 
-[node name="SpotLight3D3" parent="Room/SecondRoom/env_ceiling_lamp8/Cylinder" parent_id_path=PackedInt32Array(1858274480, 524783339) index="0" unique_id=1120609968]
+[node name="SpotLight3D3" parent="Room/SecondRoom/env_ceiling_lamp8/Cylinder" parent_id_path=PackedInt32Array(1858274480, 948528807) index="0" unique_id=1120609968]
 light_energy = 0.362
 light_indirect_energy = 0.0
 light_volumetric_fog_energy = 0.0
@@ -18096,13 +18101,13 @@ outline_meshes = [NodePath("Skeleton3D/Note")]
 transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, -0.010209445, -4.5401977e-10, 0.054237492)
 show_distance = 1.0
 
-[node name="Skeleton3D" parent="Room/Machines/Env_Computer/Note_COmputer" index="1" unique_id=469442063]
+[node name="Skeleton3D" parent="Room/Machines/Env_Computer/Note_COmputer" index="1" unique_id=994017146]
 bones/1/position = Vector3(0, 0, -0.05)
 bones/2/position = Vector3(-2.891475e-16, -8.0800915e-13, -1.8481736e-05)
 bones/2/scale = Vector3(1, 0.99999994, 0.99999994)
 bones/3/rotation = Quaternion(-0.04, 0, 0, 1)
 
-[node name="Note" parent="Room/Machines/Env_Computer/Note_COmputer/Skeleton3D" index="0" unique_id=2053084288]
+[node name="Note" parent="Room/Machines/Env_Computer/Note_COmputer/Skeleton3D" index="0" unique_id=1269367753]
 transform = Transform3D(1, -2.9802322e-08, 3.7252903e-09, 5.9604645e-08, 1.0000001, 1.3969839e-08, 7.450581e-09, -1.4901161e-08, 1, -0.0077495575, 0.0051287487, 0.05263281)
 surface_material_override/1 = SubResource("StandardMaterial3D_wqp32")
 
@@ -18135,13 +18140,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5917645, 0, 7.336006)
 [node name="env_ceiling_lamp" parent="Room/Lights" unique_id=710454193 instance=ExtResource("111_uourf")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, -5.6584425, 2.6358595, -10.420589)
 
-[node name="SpotLight3D3" parent="Room/Lights/env_ceiling_lamp/Cylinder" parent_id_path=PackedInt32Array(710454193, 524783339) index="0" unique_id=1120609968]
+[node name="SpotLight3D3" parent="Room/Lights/env_ceiling_lamp/Cylinder" parent_id_path=PackedInt32Array(710454193, 948528807) index="0" unique_id=1120609968]
 light_energy = 0.251
 
 [node name="env_ceiling_lamp2" parent="Room/Lights" unique_id=431651021 instance=ExtResource("111_uourf")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, -5.588459, 2.6358595, -7.4205894)
 
-[node name="SpotLight3D3" parent="Room/Lights/env_ceiling_lamp2/Cylinder" parent_id_path=PackedInt32Array(431651021, 524783339) index="0" unique_id=1120609968]
+[node name="SpotLight3D3" parent="Room/Lights/env_ceiling_lamp2/Cylinder" parent_id_path=PackedInt32Array(431651021, 948528807) index="0" unique_id=1120609968]
 light_energy = 0.176
 light_indirect_energy = 0.0
 light_volumetric_fog_energy = 0.0
@@ -18151,7 +18156,7 @@ spot_attenuation = 1.52
 [node name="env_ceiling_lamp7" parent="Room/Lights" unique_id=45645241 instance=ExtResource("111_uourf")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, -1.588459, 2.6358595, -7.4205894)
 
-[node name="SpotLight3D3" parent="Room/Lights/env_ceiling_lamp7/Cylinder" parent_id_path=PackedInt32Array(45645241, 524783339) index="0" unique_id=1120609968]
+[node name="SpotLight3D3" parent="Room/Lights/env_ceiling_lamp7/Cylinder" parent_id_path=PackedInt32Array(45645241, 948528807) index="0" unique_id=1120609968]
 light_energy = 0.176
 light_indirect_energy = 0.0
 light_volumetric_fog_energy = 0.0
@@ -18160,7 +18165,7 @@ spot_attenuation = 1.37
 [node name="env_ceiling_lamp4" parent="Room/Lights" unique_id=507427365 instance=ExtResource("111_uourf")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, -0.69838953, 2.603364, -11.7987995)
 
-[node name="SpotLight3D3" parent="Room/Lights/env_ceiling_lamp4/Cylinder" parent_id_path=PackedInt32Array(507427365, 524783339) index="0" unique_id=1120609968]
+[node name="SpotLight3D3" parent="Room/Lights/env_ceiling_lamp4/Cylinder" parent_id_path=PackedInt32Array(507427365, 948528807) index="0" unique_id=1120609968]
 light_energy = 0.08
 spot_range = 4.7193227
 spot_angle = 87.9047
@@ -18168,7 +18173,7 @@ spot_angle = 87.9047
 [node name="env_ceiling_lamp6" parent="Room/Lights" unique_id=2073783679 instance=ExtResource("111_uourf")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 1.6280155, 2.603364, -7.3823385)
 
-[node name="Cylinder" parent="Room/Lights/env_ceiling_lamp6" index="0" unique_id=524783339]
+[node name="Cylinder" parent="Room/Lights/env_ceiling_lamp6" index="0" unique_id=948528807]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.12351322, 0, 0.01646936)
 
 [node name="SpotLight3D3" parent="Room/Lights/env_ceiling_lamp6/Cylinder" index="0" unique_id=1120609968]
@@ -18182,7 +18187,7 @@ light_energy = 9.405
 [node name="env_ceiling_lamp3" parent="Room/Lights" unique_id=1288938063 instance=ExtResource("111_uourf")]
 transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1.0000001, 0.19090223, 1.961021, -11.82384)
 
-[node name="SpotLight3D3" parent="Room/Lights/env_ceiling_lamp3/Cylinder" parent_id_path=PackedInt32Array(1288938063, 524783339) index="0" unique_id=1120609968]
+[node name="SpotLight3D3" parent="Room/Lights/env_ceiling_lamp3/Cylinder" parent_id_path=PackedInt32Array(1288938063, 948528807) index="0" unique_id=1120609968]
 transform = Transform3D(0.88825995, -2.007844e-08, 0.45934123, -0.45934123, -3.8827075e-08, 0.88825995, 3.731543e-15, -0.99999976, -4.371138e-08, -4.7683716e-07, -0.050032616, 0)
 light_color = Color(0.56323135, 0.52731746, 0.5280909, 1)
 spot_range = 8.914
@@ -18195,7 +18200,7 @@ transform = Transform3D(1, 0, -7.764702e-23, -2.627256e-15, 1, 3.5527137e-15, -3
 [node name="env_ceiling_lamp5" parent="Room/Lights" unique_id=793426471 instance=ExtResource("111_uourf")]
 transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1.0000001, 0.94554186, -0.26759893, -11.886757)
 
-[node name="SpotLight3D3" parent="Room/Lights/env_ceiling_lamp5/Cylinder" parent_id_path=PackedInt32Array(793426471, 524783339) index="0" unique_id=1120609968]
+[node name="SpotLight3D3" parent="Room/Lights/env_ceiling_lamp5/Cylinder" parent_id_path=PackedInt32Array(793426471, 948528807) index="0" unique_id=1120609968]
 transform = Transform3D(0.7008144, -3.1181226e-08, 0.7133435, -0.7133435, -3.063358e-08, 0.7008144, 4.8694323e-15, -0.9999999, -4.371139e-08, -4.7683716e-07, -0.050032616, 0)
 light_color = Color(1, 0, 0.15951031, 1)
 light_energy = 0.4
@@ -18242,7 +18247,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2550454, 2.6475177, -11.17
 mesh = SubResource("ArrayMesh_d113q")
 
 [node name="Lower_Rotor" type="MeshInstance3D" parent="Room/Lights/Env_Machine_Surgical/Surgical_Machine" unique_id=1131787580]
-transform = Transform3D(0.9977054, 0, 0.06760634, 0, 1, 0, -0.06760634, 0, 0.9977054, -4.7683716e-07, -0.7489284, 4.7683716e-07)
+transform = Transform3D(0.9977053, 0, 0.06760633, 0, 1, 0, -0.06760633, 0, 0.9977053, -4.7683716e-07, -0.7489284, 4.7683716e-07)
 mesh = SubResource("ArrayMesh_biv0e")
 
 [node name="Top_Rotor" type="MeshInstance3D" parent="Room/Lights/Env_Machine_Surgical/Surgical_Machine" unique_id=575798141]
@@ -18473,10 +18478,10 @@ autoplay = &"idle"
 [node name="Doors_Sliding3" parent="Room/Doors" unique_id=868643664 instance=ExtResource("114_yaq7e")]
 transform = Transform3D(-0.9999999, 0, 4.371138e-08, 0, 1, 0, -4.371138e-08, 0, -0.9999999, 0.033169, 1.0764008, -1.1191952)
 
-[node name="RightDoor" parent="Room/Doors/Doors_Sliding3" index="0" unique_id=778852150]
+[node name="RightDoor" parent="Room/Doors/Doors_Sliding3" index="0" unique_id=1744430471]
 transform = Transform3D(1, 0, 1.0658141e-14, 0, 1, 0, -1.0658141e-14, 0, 1, 0.39810574, 0, 0)
 
-[node name="RightDoor_002" parent="Room/Doors/Doors_Sliding3" index="1" unique_id=1452491975]
+[node name="RightDoor_002" parent="Room/Doors/Doors_Sliding3" index="1" unique_id=1240905057]
 transform = Transform3D(1, 0, 1.0658141e-14, 0, 1, 0, -1.0658141e-14, 0, 1, -0.40975797, 0, 0)
 
 [node name="Doors_Sliding2" parent="Room/Doors" unique_id=239039258 instance=ExtResource("114_yaq7e")]
