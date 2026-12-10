@@ -11139,15 +11139,15 @@ phrases = Array[Dictionary]([{
 }, {
 "end": 3.8,
 "start": 2.5,
-"text": "You should be Sergey Markov  "
+"text": "You should be the junior scientist we requested."
 }, {
 "end": 5.5,
 "start": 4.38,
-"text": "the one replacing... "
+"text": "The one replacing ... "
 }, {
 "end": 6.5,
 "start": 5.8,
-"text": "Kravchenko"
+"text": "that piece of shit."
 }])
 sentence_id = "f3f09eb8-35a1-46e5-b468-a4878494cfe9"
 next_sentence_id = "6263c058-62b2-4def-921e-978a332b5144"
@@ -11173,7 +11173,7 @@ script = ExtResource("117_5ocq8")
 phrases = Array[Dictionary]([{
 "end": 2.0,
 "start": 0.0,
-"text": "I was sent here by GRAKOWICZ to bring you this. "
+"text": "I was sent here by the Head of Council to bring you this. "
 }, {
 "end": 4.0,
 "start": 2.5,
@@ -18247,7 +18247,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2550454, 2.6475177, -11.17
 mesh = SubResource("ArrayMesh_d113q")
 
 [node name="Lower_Rotor" type="MeshInstance3D" parent="Room/Lights/Env_Machine_Surgical/Surgical_Machine" unique_id=1131787580]
-transform = Transform3D(0.9977053, 0, 0.06760633, 0, 1, 0, -0.06760633, 0, 0.9977053, -4.7683716e-07, -0.7489284, 4.7683716e-07)
+transform = Transform3D(0.9977052, 0, 0.06760632, 0, 1, 0, -0.06760632, 0, 0.9977052, -4.7683716e-07, -0.7489284, 4.7683716e-07)
 mesh = SubResource("ArrayMesh_biv0e")
 
 [node name="Top_Rotor" type="MeshInstance3D" parent="Room/Lights/Env_Machine_Surgical/Surgical_Machine" unique_id=575798141]
